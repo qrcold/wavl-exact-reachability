@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+*.pyc
+wavl-verification/
+paper/*.aux
+paper/*.blg
+paper/*.log
+paper/*.out

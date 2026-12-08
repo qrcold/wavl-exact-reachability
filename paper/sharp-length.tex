@@ -1,0 +1,243 @@
+\section{Sharp length of the original construction}\label{sec:sharp}
+
+The original-position count in \cref{sec:count} admits a path
+representation. To bound it one must retain two dependencies.
+The large-count endpoints belong to the same legal tree, and
+endpoints at different depths cannot all use the maximum of
+the same binomial probability. We keep these dependencies by
+using the original rank budget and grouping by endpoint credit.
+The finite walk estimates are proved in \cref{app:walk,app:window}.
+
+\subsection{A weighted path representation}
+
+Use $\theta,s,\gamma,\kappa$ from \cref{thm:length}, and put
+\[
+ \ell=\ln((1-\theta)/\theta),\qquad
+ v=\ell-\ln(1+s),\qquad \beta=v/\ell,\qquad
+ u=\frac{s}{1+s}.
+\]
+Both defining left-hand sides in \cref{thm:length} are strictly
+increasing on their specified intervals. The entropy comparisons
+at the endpoints reduce to $10^{20}<2^{10}9^{18}$ and
+$9^{18}>2^9 8^{16}$. For the tilt the bracketing follows from
+$(7/15)(22/15)^{9/10}<2^{-1/2}$ and
+$(1/2)(3/2)^{8/9}>2^{-1/2}$ by taking integer powers.
+The intervals give $0<v<\ell$, $\gamma>2$, and
+$\kappa=3/2-\beta$. The choice of $\theta$ balances the
+slot weights against a probability measure. At a $(1,1)$
+node the two slot factors are $1/\sqrt2$. To obtain a
+centered walk with left and right probabilities $1-\theta$
+and $\theta$, the mean log ratio of probability to slot
+factor must vanish, which is exactly $h(\theta)=\ln2/2$.
+The two log ratios are then $\ell\theta$ and
+$\ell(\theta-1)$, since they have mean zero and differ by
+$\ell=\ln((1-\theta)/\theta)$.
+To express the binomial count in terms of the same walk,
+the ratio of the eligible-left factor to the right factor is
+$1+s$. The common scale is then set by
+$s(1+s)^{1-\theta}=1/\sqrt2$.
+
+Fix a restore on an original subtree $U$ at level $H$.
+A path from its root to an original node carries an eligible
+edge count $m$, initially zero, and an endpoint rank count
+$k$, initially $H$. In the notation of \cref{sec:count},
+$k$ is the target rank plus the number of covers. A left
+cover adds one cover and loses two levels, so it reduces
+$k$ by one. At a left $(1,1)$ edge $m$ increases by one.
+Write $\rho$ for the decrease in $k$ on an edge. The table
+gives each edge's weight $a_e$ in the binomial expansion,
+its slot factor $c_e=(\sqrt2)^{-\text{gap}}$, and its
+credit increment $\Delta_e$.
+\[
+\begin{array}{lcccc}
+\toprule
+\text{Edge}& \rho & a_e & c_e & \Delta_e\\
+\midrule
+\text{left from }(1,1) &1&s(1+s)&1/\sqrt2&\theta\\
+\text{ordinary difference }1 &1&s&1/\sqrt2&\theta-1\\
+\text{ordinary difference }2 &2&s^2&1/2&2(\theta-1)\\
+\text{left from }(2,2) &1&s&1/2&\ln(2s)/(\ell-v)\\
+\bottomrule
+\end{array}
+\]
+Ordinary difference $1$ includes the right edge from
+$(1,1)$. Define $q_e=c_e e^{\ell\Delta_e}$. The entropy
+and tilt identities give
+\begin{equation}\label{eq:edge}
+ a_e=q_e e^{-v\Delta_e},\qquad c_e=q_e e^{-\ell\Delta_e}.
+\end{equation}
+At a $(1,1)$ parent the two $q$ values are $1-\theta,\theta$,
+so their increments have mean zero and fixed positive variance.
+Call these steps neutral. At each other parent both increments
+lie in a fixed interval $[-J,0]$ and the weights sum to at most
+$3/4$. For a mixed parent the weights are $\theta,\theta^2$.
+For a $(2,2)$ parent the left weight is below $1/2$ and the right
+weight is $\theta^2$. Call these steps strict.
+
+Let $b(w)=\sum_{e\in w}\Delta_e$. With
+$K(m,k)=\Pr(\operatorname{Bin}(m,u)=k)$, extended by zero
+outside its range, the exact contribution of an original
+endpoint $w$ is
+\begin{equation}\label{eq:exact-kernel}
+ \binom{m}{k}
+ =s^{-H}\left(\prod_{e\in w} q_e\right)e^{-v b(w)}K(m,k).
+\end{equation}
+Indeed $\prod a_e=s^{H-k}(1+s)^m$ and
+$K(m,k)=\binom{m}{k}s^k/(1+s)^m$. We sum over actual
+node positions, so equal analysis data at different positions
+retain their multiplicities. Put
+$\delta(U)=\slots(U)/(\sqrt2)^H$. Then $\delta\ge1$ and
+\begin{equation}\label{eq:density}
+ \delta(U)=c_l\delta(U_l)+c_r\delta(U_r).
+\end{equation}
+
+\subsection{Upper bound}
+
+With a cutoff $B\ge2$, paths with $m<B$ each contribute at
+most $2^B$. For all other paths, remove the common $s^{-H}$
+in \eqref{eq:exact-kernel}. Given $A\ge0$, split the remaining
+sum according to whether the path ever goes below $-A$.
+For paths that cross, consider the first crossing. These
+prefixes end at an antichain. The maximum binomial point
+mass is $O(B^{-1/2})$. The total unweighted source-factor
+sum in each remaining subtree is $O(\delta)$
+by \cref{lem:unweighted}. At a crossing prefix, \eqref{eq:edge}
+gives $\prod a_e=(\prod c_e)e^{(\ell-v)b(w)}$.
+The prefixes' slot budgets therefore sum to at most the
+root budget by \eqref{eq:density}. This follows by cutting
+the density recurrence at the first-crossing positions and
+discarding the other nonnegative terms. The kernel bound
+applies to the entire prefix--suffix path with $m\ge B$.
+Multiplying it by the unweighted suffix estimate gives for
+the normalized crossing contribution
+\begin{equation}\label{eq:high}
+ O\!\left(\delta(U)e^{-(\ell-v)A}B^{-1/2}\right).
+\end{equation}
+
+For paths that stay at or above $-A$, group by the three counts
+$\boldsymbol j$ of strict edge kinds and by the endpoint
+band $[-A+i,-A+i+1)$, $i\ge0$. In the analysis multiply
+each strict weight by $z=9/8$ and later divide by
+$z^{|\boldsymbol j|}$. At fixed neutral depth $d$,
+the marked mass of this class is at most
+\[
+ C\delta(U)^{1/2}(1+|\boldsymbol j|+i)^4 B^{-3/2}
+ \quad\text{if }d\ge B,\quad
+ A\le\sqrt{\lfloor B/2\rfloor}.
+\]
+This is the midpoint estimate in \cref{lem:midpoint}.
+For this class, $k=H-d-\rho(\boldsymbol j)$ strictly
+decreases as $d$ increases. Its credit has the form
+$m-(1-\theta)d+\Delta(\boldsymbol j)$. Consequently $m$
+is either $\max(0,\lfloor(1-\theta)d-\Delta(\boldsymbol j)-A+i\rfloor)$
+or that integer plus one. Along each choice the number of trials
+is nondecreasing. Couple the binomial variables as partial sums
+of one Bernoulli sequence. The events of achieving the given strictly
+decreasing success counts are disjoint across depths. The sum
+of the two sequences of kernel probabilities is at most two.
+This avoids a factor equal to the number of depths.
+Multiplying by $e^{vA-vi}z^{-|\boldsymbol j|}$ and summing
+over classes gives for the normalized screened contribution
+\begin{equation}\label{eq:low}
+ O\!\left(\delta(U)e^{vA}B^{-3/2}\right),
+\end{equation}
+because there are polynomially many strict count triples
+of a given total and $\delta^{1/2}\le\delta$.
+
+Take $A=\ln B/\ell$. The required smallness condition
+holds for all sufficiently large $B$. Equations
+\eqref{eq:high} and \eqref{eq:low} then sum to
+$O(\delta(U)B^{-\kappa})$. Restore the factor $s^{-H}$.
+For a restore whose two original children have slots $x,y$
+and common level $H$, this gives the bound
+\[
+ 2^Bxy+O\!\left(B^{-\kappa}xy(1/(2s))^H\right)
+\]
+on original-position deletions. Here $s^{-H}\delta(U)
+=x(\sqrt2)^H(1/(2s))^H$ and $(\sqrt2)^H\le y$.
+In the full target each such $H$ is at most its root level,
+and \eqref{eq:rank-slots} with $\gamma>2$ bounds
+$(1/(2s))^H$ by $N^{\gamma-2}$. Summing the bound on
+original-position deletions over all $(2,2)$ forks costs at
+most $N(N-1)/2$ in the factors $xy$. In
+$L=n+2D_{\rm orig}+2D_{\rm nil}$ the factor two cancels
+this denominator, and $n+2D_{\rm nil}\le N^2$ by
+\eqref{eq:fork}. Therefore
+\begin{equation}\label{eq:cutoff}
+ L(T)\le (2^B+2)N^2+C N^\gamma B^{-\kappa}
+\end{equation}
+for all sufficiently large $B$, with a uniform constant.
+Choosing $B=\lfloor a\ln N\rfloor$ for
+$0<a<(\gamma-2)/\ln2$ absorbs the first term and proves
+the upper bound.
+
+\subsection{A matching family}
+
+An active prefix with only $(1,1)$ nodes has $k=H-d$
+at depth $d$. Along a centered neutral word of length $d$,
+$m$ is close to $(1-\theta)d$. The binomial kernel becomes
+large where $H-d$ is near $u(1-\theta)d$. To benefit from
+the factor $e^{-vb}$ we want endpoint credit near $-A$,
+where $A=\ln H/\ell$. But negative credit costs
+$e^{-\ell b}$ in the slot budget. The target keeps the
+barrier at zero except in a window of order $\sqrt H$ around
+the depth where the kernel is large.
+
+Set $x_*=(1-\theta)u$, $d_0=\lfloor H/(1+x_*)\rfloor$,
+and $w=\lfloor\sqrt H/16\rfloor$. Start at zero credit and
+use early length $e=d_0-2w$. For each next child, keep it
+active if its credit is nonnegative through depth $e$, or
+at least $-A$ from depth $e+1$ through depth $e+3w+1$.
+Stop the active expansion at depth $e+3w+1$ as well.
+Every active internal node is $(1,1)$, losing one level on
+either edge. Fill a rejected child or a terminal position
+by a legal tree at that prescribed level. At levels $0,1,2$
+use respectively empty, a leaf, and a unary tree. At higher
+levels use two children of level two less, so the slot count
+doubles every two levels and is $O((\sqrt2)^h)$ at level $h$.
+Attach the resulting level-$H$ tree as the left child of a
+new $(2,2)$, with a filler of level $H$ to the right. This
+triggers one original restore. All targets here use legal
+key assignments as in \cref{lem:slots}.
+
+Each depth $d_0\le d\le d_0+w$ is in the late window.
+The two-barrier estimates of \cref{app:window} show that the
+resulting legal target $T_H$ has
+$\slots(T_H)=\Theta((\sqrt2)^H)$. At each of these depths,
+choose the right-step count $M=\lfloor\theta d+A-1\rfloor$,
+so $b=\theta d-M$ satisfies $1\le b+A<2$. The probability
+of this class of legal words is $\Omega(H^{-3/2})$ by
+\cref{app:window}. Each word identifies a distinct original
+position, and its binomial kernel has
+$m=d-M=(1-\theta)d-A+O(1)$ and $k=H-d$.
+Thus $k-um=H-(1+x_*)d+uA+O(1)=O(\sqrt H)$.
+Since $d=\Theta(H)$ and $u\in(0,1)$, we have
+$m,k,m-k=\Theta(H)$, and the kernel is
+$\Omega(H^{-1/2})$ by Stirling's bounds.
+Meanwhile $e^{-vb}=\Omega(H^\beta)$.
+Multiplying in \eqref{eq:exact-kernel} and summing the
+$\Theta(\sqrt H)$ different depths gives
+\[
+ L(T_H)\ge c\,s^{-H}H^{-3/2+\beta}
+   = c\,s^{-H}H^{-\kappa}.
+\]
+All the paths counted end at original nodes of actual targets.
+
+To attain every large exact size, use the even levels $H=2k$.
+Their core slot count is between constant multiples of $2^k$.
+Choose a fixed large $M_0$. If
+$M_0 2^k\le N<M_0 2^{k+1}$, attach $T_{2k}$ as the
+left child of a new $(1,2)$ root. The required sibling
+level is $2k+1$, since the level of $T_{2k}$ is $2k+2$.
+For large $k$ the remaining slot count is between
+$2^{k+1}$ and $2^{2k+1}$. The lower inequality follows
+by choice of $M_0$, and the upper one from exponential
+growth of $2^{2k+1}$. Thus \cref{lem:slots} supplies the
+sibling at the exact size. The core's restoration work is
+unchanged. Since $N=\Theta(2^k)$ and
+$(\sqrt2)^\gamma=s^{-1}$, this proves the lower
+bound in \cref{thm:length}. The uniform upper bound and
+existence of legal targets of every size ensure the stated
+maximum exists. In particular $L_{\max}(n)/n^2$ diverges
+and $L_{\max}(n)/n^\gamma$ tends to zero, so no pure
+power gives a matching order.

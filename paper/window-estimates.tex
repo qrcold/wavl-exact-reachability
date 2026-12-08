@@ -1,0 +1,112 @@
+\section{Size and endpoint estimates for the late window}\label{app:window}
+
+We use the active prefix of \cref{sec:sharp}, with early
+length $e$, late width $3w+1$, and $A=\ln H/\ell$.
+Write $\mu_{e,t}(b)$ for the probability of paths with $e+t$
+neutral steps that stay nonnegative on the early part,
+above $-A$ on the late part, and finish at exactly $b$.
+Fixing the endpoint fixes the number of right steps.
+
+\subsection{The slot cost of the window}
+
+For $b\ge -A$, fix the late word and run it backwards from
+$b+A$ with increments negated. If it survives, its endpoint $x$
+is the early endpoint plus $A$. For this late word the early
+part starts at zero and ends at the single point $x-A$.
+If $x<A$ the early mass is zero. Otherwise
+\eqref{eq:scalar-local} bounds it by $C(x-A+1)/e^{3/2}$,
+which is at most $C(x+1)/e^{3/2}$, where $e$ is the
+integer early length. Forward suffixes and reversed suffixes
+carry the same product probabilities. Summing over reversed
+suffixes that survive, \eqref{eq:scalar-moment} bounds the
+expectation of $x+1$ by its initial value $b+A+1$. Thus
+\begin{equation}\label{eq:window-density}
+ \mu_{e,t}(b)\le C(b+A+1)/e^{3/2}.
+\end{equation}
+Under \eqref{eq:edge} every path of depth $d$ has normalized
+slot weight $(\sqrt2)^{-d}$, which equals its Bernoulli
+weight times $\exp(-\ell b)$. The permissible endpoints
+are spaced by one. Summing \eqref{eq:window-density} against
+this factor gives total normalized weight
+$O(\exp(\ell A)/e^{3/2})$ at each late depth. Indeed, after
+extracting $\exp(\ell A)$, the remaining sum of
+$(b+A+1)\exp(-\ell(b+A))$ over unit-spaced nonnegative
+$b+A$ is bounded. At an early
+depth $d$, use \eqref{eq:scalar-local} directly with starting
+credit zero and barrier zero. This gives normalized weight
+$O((d+1)^{-3/2})$.
+
+Each stopped filler has $O((\sqrt2)^{H-d})$ slots at depth $d$.
+Every such branch is child to an active prefix or at the
+terminal frontier. Each active prefix pays for at most two
+such branches, at the child level. Therefore summing the
+early normalized costs is bounded, and the late cost is
+$O((w+1)\exp(\ell A)/e^{3/2})=O(1)$ since
+$w=\Theta(\sqrt H)$, $e=\Theta(H)$ and $\exp(\ell A)=H$.
+The extra right filler costs another constant times
+$(\sqrt2)^H$. The lower bound on slots follows from
+\eqref{eq:rank-slots}.
+
+\subsection{A lower bound at a prescribed endpoint}
+
+We first recall a finite cyclic counting argument. A real
+increment word of length $m$ with increments at most one
+and sum at least an integer $K>0$ has at least $K$
+cyclic cuts whose rotated word has all partial sums
+nonnegative. Rotate it first at a minimum among the partial
+sums before the last step. The suffix is nonnegative
+relative to that minimum and the wrapped prefix keeps the
+positive full-word gain. In the resulting word, for each
+integer $j=0,\ldots,K-1$ select the
+last position at or below height $j$. Its height lies in
+$(j-1,j]$ since the next step exceeds $j$ and is at most one.
+The selected positions are distinct. The suffix after each
+one stays above it. The wrapped prefix starts higher by at
+least $K-j$ and adds only nonnegative partial sums of the
+rotated word.
+
+Fix a length and step counts in a centered Bernoulli word.
+Count pairs of a word and an admissible cut. The argument
+gives at least $K$ pairs per input word. For each output
+word and each of the $m$ cuts there is at most one input,
+since that rotation is a bijection. The fraction of
+nonnegative words is thus at least $K/m$. All words of
+those counts have equal probability. At a count within $O(\sqrt m)$
+of its mean, Stirling's lower bound gives total mass
+$\Omega(K/m^{3/2})$ for nonnegative words at that endpoint.
+
+Now $d=e+t\in[d_0,d_0+w]$, so $t\in[2w,3w]$.
+Let $K=\lfloor\sqrt w\rfloor=\Theta(H^{1/4})$.
+Choose the early right counts
+\[
+ k=\lfloor\theta e-2K\rfloor-j,\qquad 0\le j<K.
+\]
+Their early endpoints lie in $[2K,3K)$, in
+the central binomial window for $e$. For the fixed final
+count $M=\lfloor\theta d+A-1\rfloor$, the late suffix has
+$M-k$ right steps. Read it backwards with negated steps,
+starting from $b+A\in[1,2)$. If $x_0=\theta e-k$ is the
+early endpoint, the net increase of the reversed suffix is
+\[
+ (M-k)-\theta t=x_0-b\in[2K,\,4K]
+\]
+for all sufficiently large $H$, since $b=-A+O(1)$ and
+$A=o(K)$ with $A\to\infty$. This also puts the reversed
+count in a central binomial window for $t=\Theta(K^2)$.
+A reversed suffix that is nonnegative from zero survives
+from $b+A$, ending at $x_0+A$. Reversing it back therefore
+gives a legal late suffix from $x_0$ to $b$. Both net
+increases used in the cyclic argument are at least $K$,
+and both sets of counts are central. For each early count
+the two independent word factors have product
+$\Omega(K^2/(e^{3/2}t^{3/2}))$.
+They concatenate at the same early endpoint and finish
+at the same prescribed final endpoint. The $K$ early counts
+are disjoint, giving
+\[
+ \mu_{e,t}(b)=\Omega\!\left(\frac{K^3}{e^{3/2}t^{3/2}}\right)
+             =\Omega(H^{-3/2}).
+\]
+Thus the size and lower-bound calculations apply to the same
+legal window and to the original deletion labels given by
+\eqref{eq:exact-kernel}.

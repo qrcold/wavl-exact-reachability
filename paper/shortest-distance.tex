@@ -1,0 +1,287 @@
+\section{Worst shortest distance}\label{sec:distance}
+
+The original construction pays twice for the same work. Filling every
+slot raises an AVL tree, but raising a $(1,1)$ node needs only one of
+its children to grow. Also, Down restores a child immediately after
+each extra decrease, even if a higher call will decrease it again.
+We first delay those restorations and then combine the resulting
+linear program with a sparse extension.
+
+\subsection{A linear rank decrease}
+
+Call a shape a pruning of another if it is obtained by replacing
+some rooted subtrees by empty trees. The remaining keys stay in their
+positions. If both trees are AVL, ranks in the pruning are its own
+heights.
+
+\begin{lemma}[Insertion extension]\label{lem:extension}
+If an AVL tree $A'$ is a pruning of an AVL tree $A$, inserting
+the missing keys in nondecreasing order of their depth in $A$
+extends $A'$ to $A$ without rotations. If their root levels
+are equal, the root level remains fixed.
+\end{lemma}
+
+\begin{proof}
+Each missing ancestor precedes its descendants, and all already
+present keys are in their target positions. At a first height imbalance,
+the new key would create a longer side of height $j+1$ with a sibling
+of height $j-1$. The final sibling has a node at depth $j$ in its
+subtree. That node precedes the new key among missing keys or was
+already present in $A'$. This contradicts the current sibling height.
+The resulting AVL ranks are the heights. They are monotone along
+this insertion sequence, hence constant at the root if the initial
+and final levels are equal.
+\end{proof}
+
+\begin{lemma}[Linear exact Down]\label{lem:lineardown}
+There is a program in $\mathcal R$ from an AVL tree $A$ to $\partial A$
+with the same boundary and key-scope guarantees as Down and with
+at most $2|A|$ calls.
+\end{lemma}
+
+\begin{proof}
+First use deletions alone to obtain an AVL pruning of $\partial A$
+of the same root level as $\partial A$. Induct on the level of
+the current input. Use the usual deletion for a leaf and the
+empty program for empty input. For a mixed node, recursively
+prune the long child and then the short child. The root sees
+the same boundary changes as ordinary Down. For a $(1,1)$
+node of rank at least two, recursively prune both children,
+then prune the resulting left child again. The second drop
+demotes the parent. Leave that left side at the lower rank,
+so the root has edges $(2,1)$ and the result remains AVL.
+The doubly pruned side is a pruning of the original left
+truncation. Rank-one roots use the same special demotion as
+in \cref{lem:shift}. All inductive calls use trees of smaller
+level, including the extra call on the pruned left child.
+
+Use \cref{lem:extension} to insert the missing keys of
+$\partial A$ in one pass. Its root level remains fixed.
+All deletions precede these insertions. Each key is deleted
+at most once and reinserted at most once, giving the bound.
+\end{proof}
+
+\subsection{The sparse AVL extension}
+
+For an AVL tree $A$, define $R(A)$ by the following rule.
+Raise the rank of the root by one. At a $(1,1)$ root recursively
+raise only the left child. At a mixed root recursively raise
+both children. Raising empty input gives a fresh leaf.
+The rule follows from the new gaps. At $(1,1)$, one raised
+child supplies the needed $1$-edge, while the other edge may
+become $2$. At a mixed root the short side must rise to avoid
+a $3$-edge, and the long side must rise to keep a $1$-edge.
+This is an AVL extension with level $\lev(A)+1$. At a
+$(1,1)$ node, its old right edge becomes a $2$-edge. At a
+mixed node both old edges stay unchanged. Every old key
+keeps its position, and $\partial R(A)$ is a pruning of $A$
+at level $\lev(A)$. These facts follow by induction. Any
+unraised subtree is simply truncated when forming
+$\partial R(A)$. Fresh keys are again chosen in search intervals.
+
+Write $g(A)=|R(A)|-|A|$. At level $0$ it is $1$. At a
+$(1,1)$ node it is $g(A_l)$, and at a mixed node it is
+$g(A_l)+g(A_r)$. For level $h$ the latter two subproblems have
+levels $h-1$ and $h-2$. Since $\phi^2=\phi+1$,
+\begin{equation}\label{eq:raise-cost}
+ g(A)\le \phi^{\lev(A)+1}.
+\end{equation}
+To undo the extension, use \cref{lem:lineardown} on $R(A)$
+and then \cref{lem:extension} from $\partial R(A)$ to $A$.
+This costs at most $3|R(A)|$. The root level drops exactly
+once, and all operated keys belong to $R(A)$.
+
+For a WAVL target $T$, recursively complete its children. At an
+original $(2,2)$ node raise the resulting left AVL child by $R$.
+This yields an AVL tree $B_{\mathrm f}(T)$ with the original root
+level. Build it from empty by \cref{lem:avl}. Restore the target
+from the root down. At each original $(2,2)$ node undo the
+sparse extension before restoring either target child.
+The boundary drop is absorbed as in \cref{lem:pred}.
+Each child restoration thereafter leaves its root level fixed.
+At other nodes simply restore the two children. Thus all repairs
+remain within the intended subtrees, and all restored parts
+have the exact keys and ranks.
+
+\subsection{Paying for construction and restoration}
+
+Define
+\[
+ M(T)=\sum_{v\in T}\phi^{\lev(T_v)},\qquad
+ V(T)=\sum_{v\in T} M(T_v),
+\]
+where $T_v$ is the target subtree rooted at $v$.
+By \eqref{eq:raise-cost}, the added nodes in the base sum to
+at most $M(T)$, since at an original $(2,2)$ the left child
+level is two less than the parent level. As $|T|\le M(T)$,
+$|B_{\mathrm f}(T)|\le2M(T)$. Locally each extension being
+undone is contained in the base for the corresponding target
+subtree. Its restoration costs at most $6M(T_v)$, hence the
+complete program uses at most $8V(T)$ calls. Every restoration
+uses a key of $B_{\mathrm f}(T)$, so its live-node peak is at
+most $2M(T)$.
+
+Let $q=\phi/\sqrt2>1$ and $K=q/(q-1)$. Slot counts add at the
+root, and
+\begin{equation}\label{eq:rank-slots}
+ (\sqrt2)^{\lev(T)}\le\slots(T)
+\end{equation}
+by induction, because each child level is at least the parent
+level minus two (the leaf case is immediate). For a tree at
+level $H$, the root weight satisfies $\phi^H\le Nq^H$.
+Child levels are at most $H-1$, so summing their bounds gives
+$M(T)\le Nq^H+KNq^{H-1}=KNq^H$. A second induction, using
+$V(T)=M(T)+V(T_l)+V(T_r)$, yields $V(T)\le K^2Nq^H$.
+Finally, $q^H\le N^{\,2\log_2\phi-1}$ by \eqref{eq:rank-slots}.
+This proves a uniform length bound $8K^2N^\eta$ and peak bound
+$2KN^\eta$ for this construction.
+
+\subsection{Capacity from the current tree}\label{sec:capacity}
+
+Let $a(h)$ be the minimum size of an AVL tree of level $h$.
+Then
+\[
+ a(0)=0,\quad a(1)=1,\quad
+ a(h)=1+a(h-1)+a(h-2)\quad(h\ge2).
+\]
+In particular $a(h)+1=F_{h+2}$, with $F_0=0,F_1=1$.
+For any ranked tree define its \emph{AVL completion capacity}
+by $C(\NIL)=0$ and
+\begin{equation}\label{eq:capacity}
+ C(T)=\max\{a(\lev(T)),\,1+C(T_l)+C(T_r)\}.
+\end{equation}
+The root-rank term is the minimum size required to realize
+that rank by insertions alone. A high-rank requirement can also
+be hidden in either child, so the second term adds the two
+subtree requirements and the root. Taking their maximum
+uses both lower bounds without counting the same nodes twice.
+At a legal root with a $1$-child the second term already
+pays the first, by the AVL recurrence and the child levels
+$h-1,h-2$ or higher for $h\ge2$. The case $h=1$ is a leaf.
+In particular an AVL
+tree has $C(T)=|T|$ by induction. For the three-node
+rank-$2$ example in the introduction the root term is $a(3)=4$,
+while the child-sum term is $3$.
+
+\begin{lemma}[Capacity of complete calls]\label{lem:capacity}
+In $\mathcal F$ a successful insertion increases capacity by at
+most one, and a successful deletion never increases capacity.
+No-op calls leave capacity unchanged.
+\end{lemma}
+
+\begin{proof}
+Induct along the update path. Write $H$ for the parent level
+before the call, and call the root-rank term in
+\eqref{eq:capacity} its threshold. A new leaf has capacity $1$.
+When the parent stops, its threshold stays fixed and the child
+sum increases by at most one. A promotion is triggered by
+$0/1$: the updated children have levels $H$ and $H-1$.
+Their capacities together with the parent pay $a(H+1)$,
+so the promoted capacity is exactly the new child sum.
+
+In an insertion rotation the updated growing child $X'$ has
+level $H$, and the opposite subtree $Y$ has level $H-2$.
+In a single rotation the lower node has level $H-1$ and
+children $B,Y$, where $B$ was the inner child of $X'$ and
+has level $H-2$. Its capacity is $1+C(B)+C(Y)$. If $A$
+was the outer child of $X'$, the new root's child-sum term is
+$2+C(A)+C(B)+C(Y)\le 1+C(X')+C(Y)$. For a double rotation,
+let $V$ be the inner pivot, with children $B,D$. The two
+lower nodes have level $H-1$ with outside children $A,Y$
+of level $H-2$. Their capacities expand as child sums.
+The new root's child-sum term is
+$3+C(A)+C(B)+C(D)+C(Y)\le 1+C(X')+C(Y)$,
+since $C(X')\ge1+C(A)+C(V)$ and $C(V)\ge1+C(B)+C(D)$.
+Both rotations keep threshold $a(H)$. By induction
+$C(X')$ is at most the capacity of the old growing child
+plus one, which completes the insertion cases.
+
+For deletion the splice of a leaf or unary node replaces it by
+its only child, or by NIL, and can only decrease capacity.
+Its level drops by one since the only legal unary node has
+rank one with its child a rank-zero leaf. With an unchanged parent rank the induction
+bound on the changed child suffices. A special leaf demotion or
+a $3/2$ demotion lowers the parent threshold. A double demotion
+also lowers the unchanged sibling threshold. All these changes
+are nonincreasing for the maximum in \eqref{eq:capacity}.
+
+For a deletion rotation let $H$ be the old parent level.
+The deficient child has fallen from $H-2$ to $H-3$.
+In a single rotation let $B$ be the inner subtree of the sibling
+and $D$ its outer subtree. The old sibling had level $H-1$,
+so $D$ has level $H-2$ and $B$ has level $H-2$ or $H-3$.
+The new lower node consists of
+the old parent with the deficient child and $B$. Its level is
+$H-1$, except in the special case where it becomes a
+rank-zero leaf. The capacity of the \emph{old} deficient child
+is at least $a(H-2)$ and $C(B)\ge a(H-3)$. Therefore
+$1+C(\text{old deficient child})+C(B)$ pays
+$a(H-1)$, as well as the current descendant sum. The leaf
+exception costs only one. The new root's child-sum term is thus
+at most $2+C(\text{old deficient child})+C(B)+C(D)$,
+and the old sibling's capacity paid $1+C(B)+C(D)$.
+The new root still has level $H$.
+
+In the double rotation let $E$ and $E'$ denote the deficient
+child before and after its update, and let $Y$ be the sibling.
+The two lower nodes have level $H-2$, each with an outside
+$1$-child of level $H-3$. These outside children are $E'$ and
+the outer subtree $D$ of $Y$. If $B_1,B_2$ are the inner
+pivot's children, the new root's sum term is
+$3+C(E')+C(B_1)+C(B_2)+C(D)\le 1+C(E)+C(Y)$.
+Here $C(E')\le C(E)$ by induction and the old sibling pays
+for itself, its pivot, and all three subtrees. The new root
+threshold is still $a(H)$. Reflection preserves every
+inequality. Replacing a binary node's key by the predecessor
+or successor leaves capacity unchanged before the extraction.
+The extraction is the same induction with a splice at an
+extremal leaf or unary node.
+\end{proof}
+
+The old-child credit in a single rotation is necessary for
+this proof. Capacity can increase at the repair itself after a
+rank drop below it. The bound concerns the entire update.
+By \cref{lem:capacity}, at least $C(T)$ successful insertions
+are required. In a run from empty with $n$ survivors, successes
+satisfy $I-D=n$. Thus every run, even with unsuccessful calls, obeys
+\begin{equation}\label{eq:capacity-run}
+ \text{length}\ \ge\ 2C(T)-n .
+\end{equation}
+
+\subsection{Targets of every exact size}
+
+\begin{lemma}[Slot interpolation]\label{lem:slots}
+For $h\ge1$, every integer $S$ between
+$2^{\lfloor h/2\rfloor+1}$ and $2^h$ is the slot count of
+a legal WAVL tree of level $h$. Its keys can be chosen in
+any nonempty open rational search interval.
+\end{lemma}
+
+\begin{proof}
+At levels 1 and 2 the specified interval consists of the
+perfect-tree slot count. Level 2 also admits a unary tree
+with three slots. At level 3 combine children of levels 1
+and 2 with slot counts $2,3,4$ to obtain all counts 4
+through 8. For $h\ge4$, using two children of level $h-2$
+fills the interval from $2^{\lfloor h/2\rfloor+1}$ to
+$2^{h-1}$. Using two children of level $h-1$ fills the
+interval from $2^{\lfloor(h-1)/2\rfloor+2}$ to $2^h$.
+The intervals meet. Each sum within either interval can be
+split into two integers from the corresponding child interval.
+All roots satisfy the rank rule. Rational split keys give the
+required intervals recursively.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:optimal}]
+The upper bound was established by the Fibonacci construction.
+For $n\ge64$ put $d=\lfloor\log_2 N\rfloor$, $H=2d-2$.
+The hypotheses of \cref{lem:slots} hold at $(H,N)$.
+For such a target, $C(T)\ge a(H)$ and
+$a(H)+1=F_{H+2}=\Omega(\phi^H)=\Omega(N^\eta)$.
+Since $\eta>1$, \eqref{eq:capacity-run} gives a uniform
+lower bound of order $N^\eta$. It holds in $\mathcal F$,
+and the constructed upper witness lies in $\mathcal R$.
+The minima exist by reachability, and the uniform upper bound
+makes the set of possible minima at any fixed size bounded in
+the natural numbers. The maxima therefore exist as claimed.
+\end{proof}

@@ -1,0 +1,215 @@
+\section{Updates and reverse construction}\label{sec:construct}
+
+\subsection{State and update models}
+
+The trees are finite ordered binary search trees with distinct rational
+keys. We use $\rk(\NIL)=-1$, and write $\lev(T)=\rk(T)+1$.
+Each missing child counts as one slot, so $\slots(T)=|T|+1$.
+At a legal WAVL node both rank differences, including those to missing
+children, lie in $\{1,2\}$, and every true leaf has rank zero.
+We use $(i,j)$ with sides ordered, and include missing children when
+referring to a child by its rank difference. A legal tree is AVL if every node
+has a $1$-child, equivalently if it has no $(2,2)$ node. In an AVL tree
+rank equals height, with empty height $-1$.
+
+We use the basic bottom-up rules in \cite[Section~4, Figures~2 and~3]{hst}.
+An insertion puts a rank-zero leaf in a search slot. If a $0$-child
+has a $1$-sibling, promote the parent. If its sibling is a $2$-child,
+inspect the inner child of the growing child. When it is missing or
+has rank difference $2$, rotate once and demote the old parent.
+When the inner child is present with rank difference $1$, rotate
+twice, demote the old parent and growing child, and promote the
+inner pivot. In this $0/2$ case the growing child cannot be a newly
+inserted leaf, since its level would be $1$ and the sibling's level
+would be negative. Its level therefore rose by promotion from a
+$0/1$ configuration, giving it child gaps $1$ and $2$. A missing
+inner child here has gap $2$. The conditions on the outer and inner
+children used in the formal rotation rules are thus equivalent to
+this test. The rotation leaves the subtree's root level equal to the
+old parent level, so it ends rebalancing.
+Deletion of a leaf or unary node splices it out. For a binary node
+the full model replaces its key with the in-order predecessor or
+successor, splices out that extremal node, and repairs along the
+extraction path. A rank-one node
+that has just become a leaf is demoted to rank zero. A $3$-child
+with a $2$-sibling causes a single demotion of the parent. A $3$-child
+with a $1$-sibling of type $(2,2)$ causes demotion of both parent and
+sibling. In the remaining $3/1$ case the sibling has a $1$-child.
+An outer $1$-child gives one rotation, a sibling promotion and a
+parent demotion. Demote the old parent once more if it becomes a
+leaf. An inner $1$-child with outer $2$-child gives two rotations,
+two promotions of the pivot, two demotions of the old parent, and
+one demotion of the old sibling. The deletion rotations also keep
+the old parent level at the subtree boundary. A promotion or
+demotion may propagate one level change along the search path.
+Once both child edges are legal and the node is a legal leaf or a
+nonleaf, no further rank change is needed at that node. In particular
+a nonleaf $(2,2)$ is a stopping case. The newly created rank-one
+leaf is checked before this stop test.
+
+In $\mathcal F$ we allow all these branches. Duplicate insertion and
+missing deletion leave a set unchanged. In $\mathcal R$ we use
+successful insertions and deletions of current rank-zero leaves
+whose standard repair uses no rotations. This permits double
+demotion, although the programs below use only stops, promotions,
+single demotions, and the special leaf demotion. Each call in a
+restricted trace is also a full call, under either binary deletion
+convention since the deleted keys are leaves. Ranks
+are exact integers in the state. Equality imposes no constraint on
+memory identity of a node deleted and later reinserted.
+We count calls, including their repairs as part of each call, and
+measure peak size in live tree nodes at call boundaries. A repair
+only rearranges already present nodes and adjusts their ranks.
+
+\subsection{The AVL starting case}
+
+\begin{lemma}[Depth-ordered insertion]\label{lem:avl}
+An AVL target can be built by inserting each target key once in
+nondecreasing order of target depth, with arbitrary tie order.
+The state after each call is AVL and no rotation occurs.
+\end{lemma}
+
+\begin{proof}
+Ordinary search inserts keys at their prescribed positions because
+their ancestors are already present. Suppose the next insertion
+would first produce a height difference of two at some ancestor.
+The growing child has reached height $j+1$ and its sibling has
+height $j-1$. The target sibling must have height at least $j$.
+Its node at child depth $j$ has smaller global depth than the
+new key, so it is already present, a contradiction. This argument
+includes the empty-child convention. The insertion repair within
+AVL trees therefore uses only promotions. Ranks are their heights
+throughout.
+\end{proof}
+
+\subsection{One rank layer}
+
+For an AVL tree $A$, let $\partial A$ remove its old leaves and
+decrease the rank of every surviving node by one. Set
+$\partial\NIL=\NIL$. For each surviving parent, an edge to
+an old nonempty child keeps its gap, even if that child was a
+rank-zero leaf and becomes a rank-$-1$ NIL. An already empty
+edge at a surviving parent occurs only at a unary rank-one node,
+where its gap changes from $2$ to $1$. Each surviving node has
+at least one $1$-child, and a node whose children both become
+empty had rank one. Thus truncation is AVL and lowers the level
+by one if $A\ne\NIL$.
+
+To undo a local rank change at a parent, we must know when a child
+undergoes its change. A program that merely specifies two endpoints
+could trigger another repair in between. We require a single
+boundary call, before which the child root has its initial level
+and after which it has its final level.
+
+\begin{lemma}[Rank shift]\label{lem:shift}
+For every AVL tree $A$ there are programs
+$\operatorname{Down}(A)\colon A\to\partial A$ and
+$\operatorname{Up}(A)\colon\partial A\to A$ in $\mathcal R$.
+They use only keys of $A$. If $A$ is nonempty, the root level
+changes exactly once, by $-1$ or $+1$, respectively.
+The boundary call of Down is a deletion and that of Up is an
+insertion. Up uses only insertions.
+\end{lemma}
+
+\begin{proof}
+Induct on level for both programs together. At empty use no
+calls, and at a leaf use its deletion or insertion. Fix a parent
+of rank $r>0$. All child calls are embedded by key comparison.
+Between their boundary calls a child's level is fixed, so whenever
+both parent edges remain legal the parent does nothing.
+
+For a mixed node, Down first lowers the long child, of rank $r-1$.
+If $r\ge2$, this makes a legal nonleaf $(2,2)$. Lower the short
+child next. Its $3$-edge and the other $2$-edge cause exactly one
+parent demotion. The remaining child calls run with that new parent
+rank. At $r=1$ the short side is empty. The long child disappears and
+the special leaf demotion happens immediately. The short Down is
+empty. For Up at a mixed node, restore the short side first. For
+$r\ge2$ its edge changes from $2$ to $1$. Then restoring the long
+side creates $0/1$, so the parent promotes. At $r=1$ the short
+side requires no call and the long insertion directly gives $0/1$.
+
+For a $(1,1)$ parent, Down lowers the left child and then the right
+child. At $r=1$ the second deletion creates the illegal rank-one
+leaf and gives the boundary demotion. At $r\ge2$ the parent is
+now a legal $(2,2)$. Run $\operatorname{Down}(\partial A_l)$ once
+more, making its edge $3$ temporarily and forcing a parent
+demotion by the $3/2$ rule. Run $\operatorname{Up}(\partial A_l)$
+to return the left child to its intended rank. The latter rise
+changes its parent edge from $2$ to $1$. Up for a $(1,1)$ parent
+restores the left child first. Its rise makes $0/1$ and promotes
+the parent. The right child's later rise changes $2$ to $1$.
+These arguments prove the endpoint and boundary assertions in
+each case. Every recursive invocation uses a child or its
+truncation, of strictly smaller level.
+\end{proof}
+
+\subsection{Undoing a deepest \texorpdfstring{$(2,2)$}{(2,2)}}
+
+To make a target $(2,2)$ by a boundary drop, start with a
+$1$-edge on one side and a $2$-edge on the other. The drop
+will then restore the desired pair without changing the parent
+rank. We choose the left side to fix the construction. At a
+deepest $(2,2)$, both children have no $(2,2)$ descendant.
+This lets us invert one AVL truncation at the child and use
+the rank-shift lemma unchanged. It also ensures the inverse
+introduces no new $(2,2)$ nodes to the induction count.
+
+Define a lift $\Lambda(A)$ by increasing the rank of each old
+node by one and placing a fresh rank-zero leaf at each missing
+child. All existing rank differences are preserved. Every new
+leaf was a missing child of rank $-1$ and both endpoints of that
+edge increase by one. Thus $\Lambda(A)$ is AVL,
+$\lev(\Lambda(A))=\lev(A)+1$, and $\partial\Lambda(A)=A$.
+For the empty tree use a single rank-zero leaf. Assign the new
+leaf key in the open search interval of its slot. A rational
+midpoint suffices with two bounds, a unit offset with one bound,
+and zero is available in the wholly unbounded interval. Distinct
+slots have disjoint intervals. In a subtree of a larger tree,
+the interval starts with the bounds supplied by its ancestors.
+
+\begin{lemma}[One predecessor]\label{lem:pred}
+Let $q$ be any deepest $(2,2)$ node of a legal target $T$.
+Replacing the left child $A$ of $q$ by $\Lambda(A)$ gives a legal
+predecessor $T^-$ with exactly one fewer $(2,2)$ node.
+There is a run in $\mathcal R$ from $T^-$ to $T$ with constant
+whole-tree root level and with all operation keys from $T^-$.
+\end{lemma}
+
+\begin{proof}
+Each child of $q$ is AVL by deepestness. A legal $(2,2)$ node
+has rank at least two and both children are present. The lift
+changes $q$ from $(2,2)$ to $(1,2)$, leaving the root, both
+outside edges and the right child unchanged. The new left tree
+is AVL, so there is no compensating new $(2,2)$. Run
+$\operatorname{Down}(\Lambda(A))$ in that left child. Its unique
+boundary drop changes the edge at $q$ from $1$ to $2$,
+where the nonleaf $(2,2)$ configuration permits an immediate stop.
+At all other calls the boundary levels stay fixed. All ancestor
+edges stay legal, the repair remains entirely within the designated
+subtree, and all keys lie in its search interval.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:reach}]
+Strongly induct on the number of $(2,2)$ nodes. Use \cref{lem:avl}
+when this number is zero. Otherwise choose a deepest one and
+construct $T^-$ by \cref{lem:pred}. Invoke the induction hypothesis
+on $T^-$ and append the restoring run. The resulting target is
+literally $T$ with all its ranks and keys. Searching, lifting, and
+selecting fresh rationals are effective on finite trees.
+\end{proof}
+
+\paragraph{An exact three-key obstruction without a spare key.}
+With only the alphabet $\{-1,0,1\}$, the rank-$2$ example in
+\cref{sec:intro} cannot be reached. Root rank cannot increase
+under deletion. First obtaining rank $2$ would require insertion
+into a legal tree with at most two nodes. When it has two
+nodes, its root is rank one. Inserting on its empty side
+keeps the root rank. Inserting below its long side makes
+that child a $0$-child with a $2$-sibling, so a rotation
+keeps the boundary rank as well. Thus the third insertion
+cannot first produce rank $2$. The density and unboundedness of the rational order
+allow the needed auxiliary keys. Any finite witness transfers to
+an order without endpoints in which all open intervals are
+infinite, by preserving the order of all keys and fixing target
+labels under the transfer.

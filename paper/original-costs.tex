@@ -1,0 +1,210 @@
+\section{Exact cost of the left-lift construction}\label{sec:original}
+
+We now fix the transformation in \cref{lem:pred} and the left
+extra descent at a $(1,1)$ node in \cref{lem:shift}. These choices
+define the original construction. The analysis below describes
+the actual input of each restoration and counts calls to that
+construction.
+
+\subsection{The base and its live-node peak}
+
+Let $B(T)$ denote the AVL base at the end of the backwards pass.
+Its recursive description retains the root and completes both
+children. If the original root is $(2,2)$, apply a lift to the
+completed left child. This description follows because an ancestor
+cannot be processed until its $(2,2)$ descendants have been
+processed, and replacements in unrelated subtrees commute.
+The resulting keys depend on the key supply, but the rank-shape and
+the cost of each restoration depend only on the corresponding
+original subtree. The gaps are filled before the base is built by
+insertions.
+
+Every key of a successful insertion in a restoration either was
+removed earlier in that restoration or was absent from its starting
+tree. The latter is impossible by its key-scope assertion.
+Consequently every forward prefix after building $B(T)$ is bounded
+in size by the current restoration's starting tree, which is itself
+no larger than $B(T)$. The peak equals $|B(T)|$.
+Each original slot with $k_e$ covering lifts is expanded into a
+perfect AVL tree of level $k_e$. A new lift doubles the number of
+slots of that block. Adding the nodes over the original slots
+proves the exact peak formula in \cref{thm:peak}. The argument
+tracks the live key set during restorations, since some target
+keys may be removed and later reinstated.
+
+The count $k_e$ is bounded by $\lfloor H/2\rfloor$, where
+$H=\lev(T)$, since the covered edges were originally $2$-edges.
+By \eqref{eq:rank-slots}, $2^{k_e}\le N$. Thus
+$P(T)\le N^2-1=n^2+2n\le3n^2$ for $n\ge1$,
+with equality of the empty peak to zero. To sharpen the upper
+bound, write $W(T)=P(T)+1$. At a $(2,2)$ root its recurrence
+is $2W(T_l)+W(T_r)$, and at any other root the coefficient two
+is replaced by one. The empty value is $1$.
+
+\begin{lemma}[Peak upper envelope]\label{lem:peak-envelope}
+For every legal $T$ and integer $j\ge0$,
+\[
+ 3^jW(T)\le 6^j\slots(T)+2^{\lev(T)+j}.
+\]
+\end{lemma}
+
+\begin{proof}
+First $W(T)\le2^{\lev(T)}$ by induction. At a $(2,2)$
+root the two factors are at most $2^{H-2}$ and the total
+coefficient is 3. Otherwise the total coefficient is 2 and
+each child bound is at most $2^{H-1}$. This establishes
+the case $j=0$. At an ordinary root apply the two child
+bounds at $j$. The slot terms add and the error terms
+sum to at most $2^{H+j}$. At a $(2,2)$ root and $j>0$,
+apply the left bound at $j-1$ and multiply it by 6,
+and use the right bound at $j$. The error terms add
+to $(6+2)2^{H-2+j-1}=2^{H+j}$. The slot terms again
+add with coefficient $6^j$. The empty case is immediate.
+\end{proof}
+
+Take the least $j$ with $N\le3^j$ and use $2^H\le N^2$.
+The envelope gives $W(T)=O(2^j N)=O(N^{\log_3 6})$.
+The following family explains how a weighted tail makes
+this order attainable. For integers $k,j\ge0$ define $T(k,j)$
+of level $2k+1$. At $j=0$ use the perfect AVL tree at that level.
+At $k=0$ use a leaf. Otherwise use a $(2,2)$ root with
+children $T(k-1,j-1)$ and $T(k-1,j)$. The counter $j$ counts
+how many left covers are required before using a perfect
+subtree. Let $S_{k,j}$ and $W_{k,j}$ be the slot count and
+the weight. At a recursive root, $S$ adds the two child values,
+while $W$ doubles the left value before adding the right.
+The base values give, by induction,
+\[
+ \frac{2\cdot 4^k}{3^j}\le S_{k,j}
+ \le 2^{k+1}+\frac{2\cdot4^k}{3^j},\qquad
+ W_{k,j}\ge 2^j S_{k,j}-2^{k+j+1}.
+\]
+For the size inequalities, multiply the two child bounds by
+$3$ and $1$ when expressed after clearing their denominators.
+For the weight inequality, the two child errors are taken
+with coefficients $2$ and $1$, giving exactly the parent error.
+Choose $k=\lfloor\log_2(3^j)\rfloor+2$. Then
+$2\cdot3^j\le2^k\le4\cdot3^j$,
+$8\cdot3^j\le S_{k,j}\le40\cdot3^j$, and
+$W_{k,j}\ge4\cdot6^j$.
+
+For any $S$ in $[64\cdot3^j,192\cdot3^j]$ with $j\ge4$,
+use this family member as the left child of a $(1,2)$ root.
+The right child has level $2k$ and must have $S-S_{k,j}$ slots.
+This lies in the range of \cref{lem:slots}, since
+$2^{k+1}\le8\cdot3^j$, the remaining slots are at least
+$24\cdot3^j$, and $2^{2k}\ge192\cdot3^j$.
+The new root retains the entire left weight. These size bands
+meet and cover all $S\ge5184$. This proves the exact-size lower
+bound and the asymptotic part of \cref{thm:peak}. The artifact records
+an integer matching bound as well.
+
+\subsection{Exact length and the origin of replay}\label{sec:count}
+
+During an ordinary Down, a recursive visit to an AVL leaf
+issues a deletion, and Up issues only insertions. The two
+ordinary child calls use their current child inputs. The extra
+left call at a $(1,1)$ parent uses the truncation of its current
+left input. This gives each deletion a position $v$ in the input
+$A$ and a set of edges on the path to $v$ where the recursive
+call took the extra visit. Let $a(v)$ count the left edges from
+$(1,1)$ parents on that input path.
+
+At any point on the path, the current input is the corresponding
+original subtree truncated once for each extra edge used so far.
+This invariant holds because taking a child commutes with
+truncation at every surviving parent. A parent of a still-present
+path edge has the same gap pair as before truncation. The only
+gap that can change is at a unary rank-one parent whose last
+nonempty child disappears, when it has no surviving path edge.
+Each extra visit reduces the remaining rank of $v$ by one.
+Conversely, choose any $\rk(v)$ of the $a(v)$ eligible edges.
+The position $v$ survives all those truncations. Just before
+each selected edge its remaining rank is positive, so the parent
+has rank at least two and the extra call exists. At the resulting
+endpoint $v$ has rank zero and is deleted. This gives a bijection
+with the deletion calls, even when different calls delete the
+same key. With impossible binomial arguments interpreted as
+zero, the deletion count is
+\begin{equation}\label{eq:Q}
+ Q(A)=\sum_{v\in A}\binom{a(v)}{\rk(v)}.
+\end{equation}
+One original $(2,2)$ node $v$ restores from
+$\Lambda(B(T_{v,l}))$. Summing \eqref{eq:Q} over those real
+inputs gives $D(T)$, the total number of deletions. The base
+phase only inserts. Every successful call changes size by one,
+hence $L(T)=n+2D(T)$. This exact formula also makes length
+independent of the choice among equally deep nodes.
+
+For a restore at a particular $(2,2)$ node, consider its
+original left subtree $U$. A position in $\Lambda(B(U))$
+either comes from an original node or belongs to the block
+grown at an original missing slot. On an original path keep
+two counters, $c$ for left covers and $m$ for eligible left
+edges. Initially $(c,m)=(1,0)$. A left edge at an original
+$(2,2)$ increases $c$, and a left edge at $(1,1)$ increases
+$m$. The other steps leave the counters unchanged. A cover
+raises ranks throughout the selected subtree. Its edge at the
+$(2,2)$ parent becomes a $1$-edge while that parent becomes
+$(1,2)$, so this edge does not add an eligible visit. Other
+gaps are preserved, including along a final edge to a slot
+that has been filled. Thus the original position of rank $r$
+contributes $\binom m{r+c}$.
+At an original missing slot the block is perfect of level $c$,
+with $m$ inherited eligible edges. This gives an exact
+decomposition $D=D_{\mathrm{orig}}+D_{\mathrm{nil}}$.
+The decomposition refers to positions in the input of each
+restore.
+
+\subsection{A quadratic bound for the NIL contribution}\label{sec:nil}
+
+For a perfect AVL tree of level $h$ with $m$ inherited eligible
+edges, write $Q_h(m)$ for the count in \eqref{eq:Q}. Put
+$\lambda=1+\sqrt2$. Pascal gives
+$Q_h(m+1)=Q_h(m)+Q_{h-1}(m)$ for $h>0$.
+For example, classify the labels using the additional inherited
+edge by lowering the endpoint rank by one and truncating the
+perfect tree. The base counts $Q_h(0)$ obey the Pell recurrence
+$Q_{h+2}(0)=2Q_{h+1}(0)+Q_h(0)$ with $Q_0(0)=0$ and
+$Q_1(0)=1$. This follows by splitting Down at the two ordinary
+children and the extra descent. Since $\lambda^2=2\lambda+1$,
+the initial conditions give $Q_h(0)\le\lambda^{h-1}$. Adding
+the induction bounds for $h$ and $h-1$ at each increment of $m$
+then gives
+\[
+ \lambda Q_h(m)\le\lambda^h(\sqrt2)^m
+\]
+using $1+\lambda^{-1}=\sqrt2$.
+
+Let $Z(U)$ be the sum of weights of original slot paths,
+with factor $\lambda$ at a left cover, $\sqrt2$ at an
+eligible left edge, and one elsewhere. The NIL count of the
+restore is at most $Z(U)$. We claim
+\[
+ Z(U)^3\le \slots(U)^2 4^{\lev(U)}.
+\]
+At an internal join, for children with slots $x,y$ and weights
+$Z_l,Z_r$, apply the inequality
+$(u+v)^3\le (x+y)^2(u^3/x^2+v^3/y^2)$ to the two weighted
+children. For a $(2,2)$ the sum of cubed coefficients
+$\lambda^3+1$ is at most $16$. For $(1,1)$ it is
+$(\sqrt2)^3+1\le4$. Mixed nodes simply have two unit
+coefficients. Each fits the parent's $4^H$ budget.
+The base case is a single empty slot.
+
+At a restore the sibling of $U$ has the same level $h$.
+If $x,y$ are their slot counts, then $4^h\le y^4$ and
+also $4^h\le x^4$ by \eqref{eq:rank-slots}.
+When $x\le y$, use $Z(U)^3\le x^6\le (xy)^3$.
+When $x\ge y$, use $Z(U)^3\le x^2y^4\le (xy)^3$.
+Thus each restore's NIL contribution is at most $xy$.
+Every unordered pair of original slots splits at a unique
+lowest common ancestor. Summing $xy$ only over $(2,2)$
+ancestors gives
+\begin{equation}\label{eq:fork}
+ D_{\mathrm{nil}}(T)\le
+ \sum_{v\ {\rm original}\ (2,2)}\slots(T_{v,l})\slots(T_{v,r})
+ \le \frac{n(n+1)}2 .
+\end{equation}
+The remaining growth of $L(T)$ comes from the original
+positions and their repeated visits.

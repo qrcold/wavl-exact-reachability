@@ -1,0 +1,76 @@
+\begin{thebibliography}{1}
+
+\bibitem{ahona}
+John Ahona.
+\newblock Tall {WAVL} tree constructions and modified rebalancing.
+\newblock Princeton University senior thesis, 2026.
+\newblock
+  \href{https://theses-dissertations.princeton.edu/handle/88435/dsp01m326m524x}{Public
+  abstract and repository record}.
+
+\bibitem{amani}
+Mahdi Amani, Kevin~A. Lai, and Robert~E. Tarjan.
+\newblock Amortized rotation cost in {AVL} trees.
+\newblock {\em Information Processing Letters}, 116(5):327--330, 2016.
+\newblock
+  \href{https://doi.org/10.1016/j.ipl.2015.12.009}{doi:10.1016/j.ipl.2015.12.009}.
+  \href{https://arxiv.org/abs/1506.03528}{arXiv:1506.03528}.
+
+\bibitem{cameron-wood}
+Helen Cameron and Derick Wood.
+\newblock Insertion reachability, skinny skeletons and path length in red-black
+  trees.
+\newblock {\em Information Sciences}, 77(1--2):141--152, 1994.
+\newblock
+  \href{https://doi.org/10.1016/0020-0255(94)90052-3}{doi:10.1016/0020-0255(94)90052-3}.
+
+\bibitem{genser}
+Alexander Genser.
+\newblock Verified rank-balanced trees using {LiquidHaskell}.
+\newblock Diploma thesis, TU Wien, 2024.
+\newblock
+  \href{https://doi.org/10.34726/hss.2024.124487}{doi:10.34726/hss.2024.124487}.
+  \href{https://repositum.tuwien.at/handle/20.500.12708/202596}{Institutional
+  record and full text}.
+
+\bibitem{hst-wads}
+Bernhard Haeupler, Siddhartha Sen, and Robert~E. Tarjan.
+\newblock Rank-balanced trees.
+\newblock In {\em Algorithms and Data Structures, WADS 2009}, volume 5664 of
+  {\em Lecture Notes in Computer Science}, pages 351--362. Springer, 2009.
+\newblock
+  \href{https://doi.org/10.1007/978-3-642-03367-4_31}{doi:10.1007/978-3-642-03367-4\_31}.
+  \href{https://www.cs.princeton.edu/courses/archive/fall09/cos521/Handouts/WADSrb-trees.pdf}{Author
+  manuscript}.
+
+\bibitem{hst}
+Bernhard Haeupler, Siddhartha Sen, and Robert~E. Tarjan.
+\newblock Rank-balanced trees.
+\newblock {\em ACM Transactions on Algorithms}, 11(4):30:1--30:26, 2015.
+\newblock \href{https://doi.org/10.1145/2689412}{doi:10.1145/2689412}.
+  \href{https://sidsen.azurewebsites.net/papers/rb-trees-talg.pdf}{Author
+  manuscript}.
+
+\bibitem{he-redblack}
+Yifei He.
+\newblock Exact reachability of red-black search trees by {CLRS} insertions and
+  deletions.
+\newblock Manuscript accompanying the red-black reachability artifact, 2026.
+
+\bibitem{mantler-cameron}
+Andrea Mantler and Helen Cameron.
+\newblock Constructing red-black tree shapes.
+\newblock {\em International Journal of Foundations of Computer Science},
+  13(6):837--863, 2002.
+\newblock
+  \href{https://doi.org/10.1142/S0129054102001497}{doi:10.1142/S0129054102001497}.
+
+\bibitem{pfaff}
+Ben Pfaff.
+\newblock {\em GNU libavl, version 2.0.2}.
+\newblock
+  \href{https://adtinfo.org/libavl.html/Rebalancing-AVL-Trees.html}{Section
+  5.4.4, exercise 5} and its
+  \href{https://adtinfo.org/libavl.html/Answers-for-Chapter-5.html}{answer}.
+
+\end{thebibliography}

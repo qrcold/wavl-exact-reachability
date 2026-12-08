@@ -1,0 +1,46 @@
+{
+  "declarations": 9932,
+  "declaration_kinds": {
+    "def": 1715,
+    "theorem": 7780,
+    "inductive": 91,
+    "constructor": 255,
+    "recursor": 91
+  },
+  "axiom_counts": {
+    "propext": 7643,
+    "Classical.choice": 4371,
+    "Quot.sound": 6888
+  },
+  "main_theorem_axioms": {
+    "WAVLTree.wavl_reachable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WAVLTree.worstOriginalPeak_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WAVLTree.worstRecipeLength_sharp_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WAVLTree.worstShortestDistance_golden_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WAVLTree.Full.full_worst_distance_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_jobs": 3089,
+  "library_modules_rebuilt": 309,
+  "lake_warnings": 170,
+  "project_started_without_build_cache": true
+}

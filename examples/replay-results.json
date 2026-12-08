@@ -1,0 +1,146 @@
+{
+  "counts": {
+    "Fibonacci schedules": 10328,
+    "Fibonacci updates": 198403,
+    "original schedules": 20656,
+    "original updates": 502694,
+    "full updates": 959406,
+    "distinct ranked shapes": 10328,
+    "rank shift schedules": 6652,
+    "rank shift updates": 48288
+  },
+  "original_branches": {
+    "promote": 408254,
+    "splice": 106938,
+    "rank-one leaf": 43386,
+    "single demote": 32982
+  },
+  "full_branches": {
+    "promote": 181274,
+    "splice": 184710,
+    "insert double": 35546,
+    "rank-one leaf": 83864,
+    "insert single": 42474,
+    "internal successor": 52054,
+    "internal predecessor": 52054,
+    "single demote": 88800,
+    "delete single": 44066,
+    "rotation extra demotion": 14580,
+    "delete double": 24508,
+    "double demote": 12110
+  },
+  "fibonacci_branches": {
+    "promote": 198460,
+    "splice": 26997,
+    "rank-one leaf": 17179,
+    "single demote": 15338
+  },
+  "maxima": [
+    {
+      "n": 0,
+      "shapes": 1,
+      "peak": 0,
+      "length": 0
+    },
+    {
+      "n": 1,
+      "shapes": 1,
+      "peak": 1,
+      "length": 1
+    },
+    {
+      "n": 2,
+      "shapes": 2,
+      "peak": 2,
+      "length": 2
+    },
+    {
+      "n": 3,
+      "shapes": 2,
+      "peak": 5,
+      "length": 7
+    },
+    {
+      "n": 4,
+      "shapes": 4,
+      "peak": 4,
+      "length": 4
+    },
+    {
+      "n": 5,
+      "shapes": 10,
+      "peak": 8,
+      "length": 11
+    },
+    {
+      "n": 6,
+      "shapes": 12,
+      "peak": 10,
+      "length": 16
+    },
+    {
+      "n": 7,
+      "shapes": 22,
+      "peak": 17,
+      "length": 29
+    },
+    {
+      "n": 8,
+      "shapes": 48,
+      "peak": 16,
+      "length": 26
+    },
+    {
+      "n": 9,
+      "shapes": 92,
+      "peak": 17,
+      "length": 27
+    },
+    {
+      "n": 10,
+      "shapes": 172,
+      "peak": 19,
+      "length": 34
+    },
+    {
+      "n": 11,
+      "shapes": 326,
+      "peak": 26,
+      "length": 43
+    },
+    {
+      "n": 12,
+      "shapes": 608,
+      "peak": 30,
+      "length": 58
+    },
+    {
+      "n": 13,
+      "shapes": 1256,
+      "peak": 32,
+      "length": 63
+    },
+    {
+      "n": 14,
+      "shapes": 2616,
+      "peak": 34,
+      "length": 68
+    },
+    {
+      "n": 15,
+      "shapes": 5156,
+      "peak": 53,
+      "length": 107
+    }
+  ],
+  "finite_universe_counterexample": {
+    "alphabet": [
+      0,
+      1,
+      2
+    ],
+    "states_explored": 11,
+    "target": "Node(k=Fraction(1, 1), r=2, l=Node(k=Fraction(0, 1), r=0, l=None, u=None), u=Node(k=Fraction(2, 1), r=0, l=None, u=None))",
+    "reached": false
+  }
+}

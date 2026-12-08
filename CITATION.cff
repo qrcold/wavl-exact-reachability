@@ -1,0 +1,28 @@
+cff-version: "1.2.0"
+message: "Cite the version of the software used in your work."
+title: "Exact Reachability and Worst-Case Shortest Update Distance in Weak AVL Trees"
+type: software
+authors:
+  - family-names: He
+    given-names: Yifei
+    affiliation: Zhejiang University
+version: "0.1.0"
+repository-code: "https://github.com/qrcold/wavl-exact-reachability"
+date-released: 2026-12-08
+doi: "10.5281/zenodo.24968579"
+keywords:
+  - WAVL trees
+  - rank-balanced trees
+  - exact reachability
+  - shortest update distance
+  - Lean
+  - formal verification
+  - reproducibility
+preferred-citation:
+  type: manuscript
+  title: "Exact Reachability and Worst-Case Shortest Update Distance in Weak AVL Trees"
+  authors:
+    - family-names: He
+      given-names: Yifei
+      affiliation: Zhejiang University
+  year: 2026

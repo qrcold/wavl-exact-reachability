@@ -1,0 +1,1747 @@
+[
+  {
+    "path": ".gitattributes",
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 93,
+    "sha256": "89572fc0c389047434c3a3a0926e7b9e76d48613f0e47fee79ca359b9a448ae1"
+  },
+  {
+    "path": "CITATION.cff",
+    "bytes": 810,
+    "sha256": "e36e9641b2872ed94ffd716702948e16abb379c075851b8e00df48b84327a1bf"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "LICENSING.md",
+    "bytes": 431,
+    "sha256": "44329349116b70327f28f0f87a2fc058726a3c85ab273b86ed49e5cc91013ea6"
+  },
+  {
+    "path": "LIMITATIONS.md",
+    "bytes": 1687,
+    "sha256": "5fde3e39975cb98dbfb440814ebcb726088412b8e039c67e14d0d6cbcfa3e05f"
+  },
+  {
+    "path": "PROVENANCE.md",
+    "bytes": 856,
+    "sha256": "4aa4cd790ef4b773719df9f9451c212a6f1c21dee111b9c8eb262477a86aef0b"
+  },
+  {
+    "path": "README.md",
+    "bytes": 1007,
+    "sha256": "f582c351c13a393948e9083999680c6193a2abb47faeade6c1f423b174980bcf"
+  },
+  {
+    "path": "RELEASE_NOTES.md",
+    "bytes": 377,
+    "sha256": "33009506076bce5242a829920b7e556704aa6e4a16239010f9070ffab6763405"
+  },
+  {
+    "path": "REPRODUCE.md",
+    "bytes": 2121,
+    "sha256": "deec5ea8412cd74c5ff7422a5c68b34f5fdb665a47279c22c47aaf704e5b02c5"
+  },
+  {
+    "path": "THEOREMS.md",
+    "bytes": 5390,
+    "sha256": "d9bf9529a77f7468d5ad90e6b9a2bc1732b523c84f90b7dad055828df8b84649"
+  },
+  {
+    "path": "THIRD_PARTY.md",
+    "bytes": 2070,
+    "sha256": "95aa908dd4b6a6dd1a22f94900d7d8783fc03b6420a09b337a9d5a71b6f54771"
+  },
+  {
+    "path": "VERIFICATION.md",
+    "bytes": 938,
+    "sha256": "3463bffaa51c3c6175a5f4938f456bf1fdf0980e30c691e09e11f04916a62e24"
+  },
+  {
+    "path": "VERSION.json",
+    "bytes": 388,
+    "sha256": "a3b6cfa1500445c0e90dcb632f3dc9f364d6e6536a7692a70372a0c0ee32bb87"
+  },
+  {
+    "path": "code/WAVLTree.lean",
+    "bytes": 11048,
+    "sha256": "a48872860dbe8c4fe73de76a8075675e3161e7b08628ed8d42c1eb490e6688b8"
+  },
+  {
+    "path": "code/WAVLTree/AVLCompletionLower.lean",
+    "bytes": 12354,
+    "sha256": "a68461c16bab201d3bc65344317b407015644d5ffb8fcc369cc3dc2efc67c613"
+  },
+  {
+    "path": "code/WAVLTree/AVLDepthOrder.lean",
+    "bytes": 28471,
+    "sha256": "a1e7842d25a0f4a72228ba7910bb9a15bb1690acc0956a676a7650d084b8a997"
+  },
+  {
+    "path": "code/WAVLTree/AuxKeys.lean",
+    "bytes": 3443,
+    "sha256": "f8dd62117ce4ca64ed0fd99c2409709eae3a01cdf533635dfc51402caca1e195"
+  },
+  {
+    "path": "code/WAVLTree/AuxiliaryConstruction.lean",
+    "bytes": 10053,
+    "sha256": "484a42125e032b7192370659acdd5fe922b07be686426f6c44f601275d6f61a2"
+  },
+  {
+    "path": "code/WAVLTree/AuxiliaryLifecycle.lean",
+    "bytes": 17677,
+    "sha256": "31983ebb4799b4072393291e3542c73a95cb9bb6c7b61cfc9cd5f437e560f57d"
+  },
+  {
+    "path": "code/WAVLTree/AuxiliaryLifecycleRegression.lean",
+    "bytes": 3378,
+    "sha256": "f325d2badad855076ea8490dc4525d3c839765488a70090052b468c3837d390c"
+  },
+  {
+    "path": "code/WAVLTree/AuxiliaryNILBridge.lean",
+    "bytes": 12277,
+    "sha256": "beb18fa41171562ad05155358620057dca674530665e73d848966b7fe21cb32a"
+  },
+  {
+    "path": "code/WAVLTree/AuxiliaryNILTrace.lean",
+    "bytes": 3431,
+    "sha256": "701ffde7747f1a57f5f0ea5b85ed76d924c6b6272f492e0e78f3866eb61b32b5"
+  },
+  {
+    "path": "code/WAVLTree/AuxiliarySubprograms.lean",
+    "bytes": 7633,
+    "sha256": "5037c753a8f8ecc0669b19ecbbcbd08c7e72fc3a8f7e36efd5dd20a6f90894e7"
+  },
+  {
+    "path": "code/WAVLTree/BalancedReplayBudget.lean",
+    "bytes": 6091,
+    "sha256": "9ee197c193ebffef697631d3af3f1012b16680cb43e160175c0215149d214314"
+  },
+  {
+    "path": "code/WAVLTree/BallotAppendParameters.lean",
+    "bytes": 4344,
+    "sha256": "f44a9e4834cf9c8ede6184a865d736ff64a03dfb20d74aa6c06b11b618ff9aba"
+  },
+  {
+    "path": "code/WAVLTree/BallotEndpointMass.lean",
+    "bytes": 5881,
+    "sha256": "39da0701f9fffa479bfa7d3cba163ed5974e04b0cd722c7eaf7d8aab6d4a6577"
+  },
+  {
+    "path": "code/WAVLTree/BallotFrontierDensity.lean",
+    "bytes": 5332,
+    "sha256": "9b28ce04735460b947cf4e762331b2a8e26d5bbd84ad20dbb4c38049e20eb5da"
+  },
+  {
+    "path": "code/WAVLTree/BallotFrontierWeights.lean",
+    "bytes": 5879,
+    "sha256": "d47d78cd5c3279801640cac363790eaee7c42c5f57d5c3e7be85652243e1dca1"
+  },
+  {
+    "path": "code/WAVLTree/BallotLabels.lean",
+    "bytes": 8715,
+    "sha256": "bab61d4538fe89c8979702d6f3be945dc6457fdac19d98138c2aa204eb3f5c7c"
+  },
+  {
+    "path": "code/WAVLTree/BallotLengthLower.lean",
+    "bytes": 3424,
+    "sha256": "7e5734ecdc567699b97dc7a35ad77f07d162c2d47fb1d95e5bdab436222a93a8"
+  },
+  {
+    "path": "code/WAVLTree/BallotNonquadratic.lean",
+    "bytes": 3619,
+    "sha256": "66a9b00589d0a311efbdb552eb19fff8a82179c15639299fc00abffa749a1fb4"
+  },
+  {
+    "path": "code/WAVLTree/BallotPowerLower.lean",
+    "bytes": 3665,
+    "sha256": "a957a04fcb3be141f01020581a4c0a384640cb997ffe34b40f2f27d42e815061"
+  },
+  {
+    "path": "code/WAVLTree/BallotSize.lean",
+    "bytes": 9091,
+    "sha256": "af45b00769d3ae167540c3913dae84824c0a2a38eeb185da01bb51b8e0d8ed52"
+  },
+  {
+    "path": "code/WAVLTree/BallotTargetPrefixSpace.lean",
+    "bytes": 2015,
+    "sha256": "a8110bf93b7106aa14aa441c881756ead74bab39d9f67c7f3b76ef7e01e6e14a"
+  },
+  {
+    "path": "code/WAVLTree/BallotTargets.lean",
+    "bytes": 6547,
+    "sha256": "a38d7512417c0feed97061ee275283abfdb030eadd7048f4fb4424d6caafc819"
+  },
+  {
+    "path": "code/WAVLTree/BallotWords.lean",
+    "bytes": 5977,
+    "sha256": "4e946146b097c6c02e6757b64eda68fb2fbc2b416af825e0412c51aeba7ef720"
+  },
+  {
+    "path": "code/WAVLTree/BasePredecessorSize.lean",
+    "bytes": 13910,
+    "sha256": "ed0e7b48e81014922c9f5304381023a77754c56e6182c0dee987fd1dfba4edcb"
+  },
+  {
+    "path": "code/WAVLTree/BaseSizeFamily.lean",
+    "bytes": 5595,
+    "sha256": "9a5d91ae74f8ab7611fbc0d2422e78f71a2e273581a39f8dafc106f917305a2a"
+  },
+  {
+    "path": "code/WAVLTree/Basic.lean",
+    "bytes": 15350,
+    "sha256": "d58cb1054558b25878a4eaadf5d3e44e728600256d12a4b3e1d752956f685794"
+  },
+  {
+    "path": "code/WAVLTree/BiasedLengthLower.lean",
+    "bytes": 7681,
+    "sha256": "4450f04f07b5b494b2c3e9dd2069e96ff5d7841e97cc4be840ffc3df3e912f38"
+  },
+  {
+    "path": "code/WAVLTree/BiasedPellGrowth.lean",
+    "bytes": 4420,
+    "sha256": "beeaa2987fe92f782489ca278c8cbb34477d2e2c006fc2d2d081cbb274c5f874"
+  },
+  {
+    "path": "code/WAVLTree/BiasedThresholdTargets.lean",
+    "bytes": 3764,
+    "sha256": "742af3f8e663d3e04cc211842ec74f467f0851c89832af615178ee08161552c0"
+  },
+  {
+    "path": "code/WAVLTree/BinomialEntropyLower.lean",
+    "bytes": 4116,
+    "sha256": "e909714898088be1308e70f80a24a97bb231d472302a32d680b2ddc860ba1671"
+  },
+  {
+    "path": "code/WAVLTree/BinomialMassBounds.lean",
+    "bytes": 7701,
+    "sha256": "3744975b3954d69a332e52ffeab8e3eda32a968da95170936a67cca0b90ad9e5"
+  },
+  {
+    "path": "code/WAVLTree/BinomialMassGlobal.lean",
+    "bytes": 5524,
+    "sha256": "023a056d572079bc2b868905a31b99b3e276e16e594479955a903a139d7b5cd9"
+  },
+  {
+    "path": "code/WAVLTree/BinomialMeanBound.lean",
+    "bytes": 3773,
+    "sha256": "40bde5b03752971504ea6a49812c55db91cdd93d14c9bfb6b6bc836413a1fd69"
+  },
+  {
+    "path": "code/WAVLTree/BinomialStirlingLower.lean",
+    "bytes": 3095,
+    "sha256": "03cd3529910c4e330e6d20c52f741a84626a00cf75edcc217f56e7c0be84ff39"
+  },
+  {
+    "path": "code/WAVLTree/BinomialWindowLower.lean",
+    "bytes": 3196,
+    "sha256": "8b447ef223f0af44bc253fe8c8ee6e389ae017b6976431425d4a3a4bcb536a10"
+  },
+  {
+    "path": "code/WAVLTree/BudgetEnergyCells.lean",
+    "bytes": 8188,
+    "sha256": "1424cf899d7feaa47c98848771c42ae5e810124f8bb0addd8dc128121f95ab32"
+  },
+  {
+    "path": "code/WAVLTree/BudgetSignature.lean",
+    "bytes": 6226,
+    "sha256": "3a4e1c8ae64755019abbbbbee34aa30174462a8439140b1c46356d3a72867119"
+  },
+  {
+    "path": "code/WAVLTree/CenteredBallotDecay.lean",
+    "bytes": 7162,
+    "sha256": "3b02d1f5f580eba65411f46199a0b11585afdeb3580859a65fa61cc2ac51afb4"
+  },
+  {
+    "path": "code/WAVLTree/CenteredBallotLocal.lean",
+    "bytes": 8304,
+    "sha256": "bfc9d70f07480218a13bd0bf2fd97acf520f0816acece4276a636d8c086696ca"
+  },
+  {
+    "path": "code/WAVLTree/CenteredIntervalMass.lean",
+    "bytes": 3800,
+    "sha256": "b8626e08da72840bb3561ca8211cca9d3126a4f40b5fed6746ed418e82207a5e"
+  },
+  {
+    "path": "code/WAVLTree/CenteredPositiveCuts.lean",
+    "bytes": 5999,
+    "sha256": "e850a9017e666d8677c0bc55d9f615c1adba935fc836c3dc6592a5fa4de0502e"
+  },
+  {
+    "path": "code/WAVLTree/CenteredPrefixMoment.lean",
+    "bytes": 4076,
+    "sha256": "418d86cce35738cc60b0b5421a254f946a976655dbf173a4d1daccb636206402"
+  },
+  {
+    "path": "code/WAVLTree/CenteredWalkVariance.lean",
+    "bytes": 12488,
+    "sha256": "4d83cce7188f0360613335d779de275e12f591858fcfb78a901c863ee150f5e6"
+  },
+  {
+    "path": "code/WAVLTree/CenteredWordBridge.lean",
+    "bytes": 5737,
+    "sha256": "4e79072658d9cbf636ac175a6db36a55af21191826cbc4e62465c2fa7a1663d2"
+  },
+  {
+    "path": "code/WAVLTree/CenteredWordSegments.lean",
+    "bytes": 6500,
+    "sha256": "5e4cbefc8bd6a689f0ce95c78fd0e32047480f1f3b4564cb171c2bf54ace4e0e"
+  },
+  {
+    "path": "code/WAVLTree/CenteredWordTransport.lean",
+    "bytes": 4490,
+    "sha256": "d434aa82d516aad19268caee81759c2bf162412d51de17d25b1077b2f4a20cef"
+  },
+  {
+    "path": "code/WAVLTree/CenteredWordUniverse.lean",
+    "bytes": 5408,
+    "sha256": "ffa16cb233ee5f69ccb102f3f31a3984e479018fbde0bdf656c2223e07ea74cf"
+  },
+  {
+    "path": "code/WAVLTree/CertificateInstances.lean",
+    "bytes": 3466,
+    "sha256": "41d54c85701e4d9f0adc201c0a842b4a03089c1256952b95475dac3072e92110"
+  },
+  {
+    "path": "code/WAVLTree/CertificateSharpUpper.lean",
+    "bytes": 9493,
+    "sha256": "a891fec73bacb7443fb6e1676de0a9b75d4e493dd36cf163ff954d7488b223af"
+  },
+  {
+    "path": "code/WAVLTree/CertificateTemplateBound.lean",
+    "bytes": 6403,
+    "sha256": "70a0f79f581b89afd72396542503eebd6c350fd4bd9be3ff39c85c97d75a7ff8"
+  },
+  {
+    "path": "code/WAVLTree/CompletionPowerLower.lean",
+    "bytes": 8732,
+    "sha256": "996300258e7313070c02565101977c4de9fa86cdb10f8591a2d14a59cf7b5362"
+  },
+  {
+    "path": "code/WAVLTree/CountedPredecessor.lean",
+    "bytes": 6862,
+    "sha256": "4fe9be65380d0597394ae7d4c882bf7222aa4217466ee93729720548d6009e25"
+  },
+  {
+    "path": "code/WAVLTree/CountedRankShift.lean",
+    "bytes": 3367,
+    "sha256": "3dd9cdde38416add25ba2f5ad4774eb7f5c61282baa63f9427d450b692d92147"
+  },
+  {
+    "path": "code/WAVLTree/CountedRankShiftBranches.lean",
+    "bytes": 87254,
+    "sha256": "7ce913d85d3d786f1588fa3794494af4f83de2480bf0f6355cd32132cf09f202"
+  },
+  {
+    "path": "code/WAVLTree/CountedReachability.lean",
+    "bytes": 7989,
+    "sha256": "72798d76d21e6842d36c954cd7ae534e4f457928c0a540b53247b99a70aee7a6"
+  },
+  {
+    "path": "code/WAVLTree/CriticalBallotLabels.lean",
+    "bytes": 6193,
+    "sha256": "079cedb6eea8c14afe1a7833dfbe370f8e597d6bfc867b5738ed47919ca0b053"
+  },
+  {
+    "path": "code/WAVLTree/CriticalBallotLinear.lean",
+    "bytes": 2257,
+    "sha256": "58fe3a13b6ccc8da8f9465e637fd5954790c47ca58324234ce6f61f8b4a94fd3"
+  },
+  {
+    "path": "code/WAVLTree/CriticalBallotRates.lean",
+    "bytes": 6105,
+    "sha256": "bb1f5b31f7b98d381087a94ed4dee59ac4336f0d51cef85c076c69b712f914b8"
+  },
+  {
+    "path": "code/WAVLTree/CriticalBallotSize.lean",
+    "bytes": 5313,
+    "sha256": "8bbe61f7ef299f9c6e3fa1a66f3ece4fd5be23376aeefcef87bfb380ffe69f74"
+  },
+  {
+    "path": "code/WAVLTree/CriticalBallotTarget.lean",
+    "bytes": 4978,
+    "sha256": "181069d28fb7676dc6a1eb102ab18b95a3f48f7e4b1bb816aedc83828fdc70ce"
+  },
+  {
+    "path": "code/WAVLTree/CriticalBallotWords.lean",
+    "bytes": 7345,
+    "sha256": "712d958489d94f762308f130ef76e3287d3203648eb241ae74c878fb133df18b"
+  },
+  {
+    "path": "code/WAVLTree/CriticalConstantDensity.lean",
+    "bytes": 3910,
+    "sha256": "b1add3d97f18c6b5266d6bc1b41d438fafdcf12adbfe3f74103adfd7dbc17ac5"
+  },
+  {
+    "path": "code/WAVLTree/CriticalConstantPadding.lean",
+    "bytes": 6361,
+    "sha256": "ff85537a94aec59669e7ec06a9ed90d6f627bf9e811cb38ac1587be33aa59d8b"
+  },
+  {
+    "path": "code/WAVLTree/CriticalCreditSurvival.lean",
+    "bytes": 3046,
+    "sha256": "df3f4b9576c26052e1afbcb32b2320f88c6e32d1f0d6e3d3617759e519225329"
+  },
+  {
+    "path": "code/WAVLTree/CriticalDensityJoin.lean",
+    "bytes": 4436,
+    "sha256": "09dd1e8318fe02b4cb51854d14f597b9654466773823bbddbd5939b44416fc0f"
+  },
+  {
+    "path": "code/WAVLTree/CriticalDepthLower.lean",
+    "bytes": 6157,
+    "sha256": "8b08fd11474a6b816a6bc719f34c9fadd03b94d25757ea3bff09ad044902fc0c"
+  },
+  {
+    "path": "code/WAVLTree/CriticalDuality.lean",
+    "bytes": 5646,
+    "sha256": "9cbd981614f5d01b8b62eddfa2574e3940983d20c1989c90862ca88f42d713d9"
+  },
+  {
+    "path": "code/WAVLTree/CriticalEndpoint.lean",
+    "bytes": 4098,
+    "sha256": "f14bcbda9e905efaaa2c3c78aec6cc2f6cdbf8908671b2a1872c62e55a6fffd2"
+  },
+  {
+    "path": "code/WAVLTree/CriticalEntropy.lean",
+    "bytes": 2819,
+    "sha256": "d75a5c3e438a96e94f9c924be69c968dec1d7445618616b0d000c8490dbbf527"
+  },
+  {
+    "path": "code/WAVLTree/CriticalEntropyRounding.lean",
+    "bytes": 7089,
+    "sha256": "916c76f8dd803e4d0e551e9760a289eaf42aa86b0d9c88f00866f0e6b1ff1bf7"
+  },
+  {
+    "path": "code/WAVLTree/CriticalExactPadding.lean",
+    "bytes": 6885,
+    "sha256": "4ec11defd52bcf0b9b0e9ec2f452571350f43ccc5f7c37af3bf0045a01760f75"
+  },
+  {
+    "path": "code/WAVLTree/CriticalExitDensity.lean",
+    "bytes": 3582,
+    "sha256": "85d5f36ca1888579fb9166f66d0fa810ab078ea32edec9513ee49db6d5e15f9d"
+  },
+  {
+    "path": "code/WAVLTree/CriticalForkBound.lean",
+    "bytes": 4261,
+    "sha256": "dc3e1f0aa007c459516b5a1c89bef102a4b28a861991d0cbf6266262b08af4e9"
+  },
+  {
+    "path": "code/WAVLTree/CriticalFrontierSum.lean",
+    "bytes": 5208,
+    "sha256": "361d13174ac85ff3cc920d9249902b9629d9416f94d46621c20b15d8e62e5510"
+  },
+  {
+    "path": "code/WAVLTree/CriticalFullLogLower.lean",
+    "bytes": 5601,
+    "sha256": "20cd03ad5cb1f1ae9cbfc1182f1c66e78e6de1c2888f1758621575ffe6ae67bc"
+  },
+  {
+    "path": "code/WAVLTree/CriticalFullPadding.lean",
+    "bytes": 8847,
+    "sha256": "6f12c3cc5d75175be50ee4bc41ab0245da7ef01190814ecc87e55f87bd5ee886"
+  },
+  {
+    "path": "code/WAVLTree/CriticalFullTarget.lean",
+    "bytes": 3635,
+    "sha256": "80d20e0199b4c367b4843e4c3e1e0374daffd281c5d18fc34754a8dd84d27f3e"
+  },
+  {
+    "path": "code/WAVLTree/CriticalLabelTilt.lean",
+    "bytes": 4730,
+    "sha256": "3699915329317331925ca2074bbd68029e41941a0f1ed6adabd91c3ea2a4ad65"
+  },
+  {
+    "path": "code/WAVLTree/CriticalLengthIndex.lean",
+    "bytes": 3731,
+    "sha256": "36c8ba398831d4a4e8b478fc0546493e056b84d56647ac91c81ec1221fe14fa4"
+  },
+  {
+    "path": "code/WAVLTree/CriticalLengthUpper.lean",
+    "bytes": 6518,
+    "sha256": "63b119001e793a66ca422f00f40a028c54149895dfc322fef9149b600a13e604"
+  },
+  {
+    "path": "code/WAVLTree/CriticalLogLower.lean",
+    "bytes": 5053,
+    "sha256": "4a896a8b0a4706c6fbdd69c7ec4a2971389a245542319f5c6cdc128603c5bd78"
+  },
+  {
+    "path": "code/WAVLTree/CriticalLogPowerTransfer.lean",
+    "bytes": 3826,
+    "sha256": "52d82de0a9d1b014bf4b6ea86310345bc88cc0b1b5cd285d5cfe050b64365296"
+  },
+  {
+    "path": "code/WAVLTree/CriticalPotential.lean",
+    "bytes": 6677,
+    "sha256": "66e4ee8cf190a0e8b02f24cf85ec469cfafd17b04e5358ff7acb9c7126ad7901"
+  },
+  {
+    "path": "code/WAVLTree/CriticalPotentialBase.lean",
+    "bytes": 4818,
+    "sha256": "99d6c434b6bee5f9919c52a8de4ec539337c1520e2351aaa56b21fdcc67e59dd"
+  },
+  {
+    "path": "code/WAVLTree/CriticalPowerLower.lean",
+    "bytes": 4348,
+    "sha256": "c4108ee277402a09c752aa639a060a26ad3f0afc2a48bb39d39afeff45d41b78"
+  },
+  {
+    "path": "code/WAVLTree/CriticalPrefixMeasure.lean",
+    "bytes": 8690,
+    "sha256": "62498d6eb5e5e48acc9fc1fd7d878f25bdf1c6606ca7c6a4f1293cd874743e3d"
+  },
+  {
+    "path": "code/WAVLTree/CriticalPrefixRankBudget.lean",
+    "bytes": 4982,
+    "sha256": "b5be2a23657e527e662c50cb8f54d77dc76e91f656adf6bf492d8b57f0387bc7"
+  },
+  {
+    "path": "code/WAVLTree/CriticalReplayPaths.lean",
+    "bytes": 6033,
+    "sha256": "10882cafc5ab1f81decfa4584ebe5acff6f0957b9de12e555418e93b548f2658"
+  },
+  {
+    "path": "code/WAVLTree/CriticalSqrtDyadicUpper.lean",
+    "bytes": 5711,
+    "sha256": "470ddd0ebb79fdffb3936c3e741ccf698da48d66b28414f07a9fb3e25c239fb0"
+  },
+  {
+    "path": "code/WAVLTree/CriticalSqrtLogUpper.lean",
+    "bytes": 4586,
+    "sha256": "39f1a7c8bf798e3a06a856565eb2ad37009036c3713f82ef784be9bd84d0407e"
+  },
+  {
+    "path": "code/WAVLTree/CriticalSquareLogLower.lean",
+    "bytes": 6639,
+    "sha256": "18f992d9b4e989bbf2a3db1211c84b44ff98869817ca0cc61c8439e211dcdcbc"
+  },
+  {
+    "path": "code/WAVLTree/CriticalSurvivalLimit.lean",
+    "bytes": 5136,
+    "sha256": "7254875d6c2c9f256a69dde4b2b09f9f1af0d52c0d56e3ae09c02b286cba2a99"
+  },
+  {
+    "path": "code/WAVLTree/CriticalSurvivalSqrt.lean",
+    "bytes": 4078,
+    "sha256": "fe27683dc83f5a70866d626423280966fbf0f9c60c314b8d6844e94804b6550f"
+  },
+  {
+    "path": "code/WAVLTree/CriticalTilt.lean",
+    "bytes": 5859,
+    "sha256": "308ba9e29b83d3c9cc953ec4fed51869f81361302ff4556c749738c0e2d66fba"
+  },
+  {
+    "path": "code/WAVLTree/CriticalUniformCredit.lean",
+    "bytes": 5299,
+    "sha256": "9e28bff6c2fd6003fb64a80a71818f3b2e00e664c8e2f7078bc70ec7dee53b49"
+  },
+  {
+    "path": "code/WAVLTree/CriticalWindowEntropy.lean",
+    "bytes": 3851,
+    "sha256": "73938841f3703a10b0dc6cc630a0f58fcc0f6daaf67e99a2251853508a3c8e98"
+  },
+  {
+    "path": "code/WAVLTree/CriticalWindowGeometry.lean",
+    "bytes": 5673,
+    "sha256": "b47ef41705020837538a47597bfb9f356b6edc46f2e7c0d29f5bfff750e7eb71"
+  },
+  {
+    "path": "code/WAVLTree/CriticalWindowLower.lean",
+    "bytes": 5356,
+    "sha256": "e3e60b7a4df43bb11917c155ac539dd9d07f9a9268b27c783dc7a304f255b484"
+  },
+  {
+    "path": "code/WAVLTree/CrossScaleClones.lean",
+    "bytes": 12896,
+    "sha256": "8973a85651c7cae4cec1e1ee75021000420b26d792d87f63400238476444177d"
+  },
+  {
+    "path": "code/WAVLTree/CrossScaleRegression.lean",
+    "bytes": 3504,
+    "sha256": "ef9b11d5af3847a781dbe96cd7fd5705b17b5f9d732e689e260958a7ed715604"
+  },
+  {
+    "path": "code/WAVLTree/CrossScaleResults.lean",
+    "bytes": 7373,
+    "sha256": "8cee5b8ded228e3f1ecbe0f352aa7be8bf94fd41d05494abf7cd9a38627c5bee"
+  },
+  {
+    "path": "code/WAVLTree/CubicLengthResults.lean",
+    "bytes": 4473,
+    "sha256": "3413af23d3817c9ed7620bbd21dcfc72edb3ee81a7700432fcb4309afd7d19a2"
+  },
+  {
+    "path": "code/WAVLTree/Deepest22.lean",
+    "bytes": 3238,
+    "sha256": "31171a972918413a14e2933cb28977916ee6d91b271228fa30a2a849d9e3ae51"
+  },
+  {
+    "path": "code/WAVLTree/Deepest22Predecessor.lean",
+    "bytes": 1125,
+    "sha256": "ac3512c7eeb69046e1a8e07fef8fa64cfdc1228b8ba8409ef90809fa856e0e67"
+  },
+  {
+    "path": "code/WAVLTree/DeletionPathCounting.lean",
+    "bytes": 10686,
+    "sha256": "80731329f8c8bce8f728afd9d98d88ab51da97efb3bf9a49dfd23c8b791eb803"
+  },
+  {
+    "path": "code/WAVLTree/DensityHCounters.lean",
+    "bytes": 7530,
+    "sha256": "42c4ef799ed1398e308181566355616de40071f81cd918cc48be060661d13c05"
+  },
+  {
+    "path": "code/WAVLTree/EnergyBaseScale.lean",
+    "bytes": 7690,
+    "sha256": "8b07e0eae8e9aed0798afb5aea5c9edd0adc0cee2d4775aaf05a0104fad9b240"
+  },
+  {
+    "path": "code/WAVLTree/EnergyExtremalResults.lean",
+    "bytes": 9946,
+    "sha256": "d3eed1a0bd2dceed3050c27d64209c178dfa9692800c2a4544aa7dbdc7ad4c5e"
+  },
+  {
+    "path": "code/WAVLTree/EnergyProfileRecurrence.lean",
+    "bytes": 5375,
+    "sha256": "6630e57f2391f54104a9a7c5ba009db279f87912adaa30229a40c036c9b0b960"
+  },
+  {
+    "path": "code/WAVLTree/EnergyProfileRegression.lean",
+    "bytes": 3719,
+    "sha256": "bd30a3e83a9b4d1f3abcf18e1b4bbe068fa1888ee505cf9da33e5cd32b3bc5fe"
+  },
+  {
+    "path": "code/WAVLTree/EnergyTargetProfile.lean",
+    "bytes": 19668,
+    "sha256": "a00925cee98aea631c408ffb844fdcc14c797fc0e78628fe0e5f47ffac0df294"
+  },
+  {
+    "path": "code/WAVLTree/ExactSizeRankLower.lean",
+    "bytes": 5590,
+    "sha256": "7010028f3460ae5d882d9bd7602ff0a22bd9e78d75bf794c40ec2c290df64bf7"
+  },
+  {
+    "path": "code/WAVLTree/FibonacciConstruction.lean",
+    "bytes": 10462,
+    "sha256": "89f5dec7c808f26a50ba24a6deeb5d54f52ca91eb42e1f0cbbcab37e4261e737"
+  },
+  {
+    "path": "code/WAVLTree/FibonacciProfileAmplification.lean",
+    "bytes": 5559,
+    "sha256": "7f7160cfc3c960bda1bd41535c5d08e987ba2c1db8de84f563fa3a31cfd20c56"
+  },
+  {
+    "path": "code/WAVLTree/FinalDistanceTheorems.lean",
+    "bytes": 1441,
+    "sha256": "758b083f461f4b1ac451628845faab3d7221665048f9c6a2de1e7faea68dcb7e"
+  },
+  {
+    "path": "code/WAVLTree/FiniteSignaturePruning.lean",
+    "bytes": 3972,
+    "sha256": "c10836c10cfa4e0640dfb3f40e951ae83d7b61b1c3ff4911046887c2c21f8038"
+  },
+  {
+    "path": "code/WAVLTree/FixedCutRelativeError.lean",
+    "bytes": 10611,
+    "sha256": "8cb5c36be3eb59f8329cf956df319f9c78b83cac8bc6155c71e5b183608ad51e"
+  },
+  {
+    "path": "code/WAVLTree/FlexibleShiftBranches.lean",
+    "bytes": 41430,
+    "sha256": "89781024a6fd6befd2ca785cc72191d9828d20f2bac5de8023494a844e1d40d7"
+  },
+  {
+    "path": "code/WAVLTree/FullCapacityRepair.lean",
+    "bytes": 8958,
+    "sha256": "1a8df79f22894b1869bd6dfb98101e906815c4abd29ce39cf01ec68924029088"
+  },
+  {
+    "path": "code/WAVLTree/FullCapacityUpdates.lean",
+    "bytes": 2858,
+    "sha256": "a47e332fa4f24933c5dafcce1bba4e6e9d3e557f955310b07e9f086fae1b3fb0"
+  },
+  {
+    "path": "code/WAVLTree/FullComplexity.lean",
+    "bytes": 2838,
+    "sha256": "63ad4d8558c446be694bd1067bc9e32bd6390a4c46d839cbe22e1258987ccb8e"
+  },
+  {
+    "path": "code/WAVLTree/FullContents.lean",
+    "bytes": 4815,
+    "sha256": "12e64da0917e333822dccaf2fce00cbd4d2c7b7e3131c1d75812ad44ebceadfe"
+  },
+  {
+    "path": "code/WAVLTree/FullDistance.lean",
+    "bytes": 2871,
+    "sha256": "9523eaa954aaf53fe524dec9afc506855ec4da5abb5f493b7fc1d82d1be34b19"
+  },
+  {
+    "path": "code/WAVLTree/FullDistanceLower.lean",
+    "bytes": 4102,
+    "sha256": "048bb7056e5fd023b6b59723d86f376f43fbec59e8b5cf7c83af246facd7822d"
+  },
+  {
+    "path": "code/WAVLTree/FullEmbedding.lean",
+    "bytes": 4395,
+    "sha256": "1accffb688e73630b7dd44586b68560f2daebb08a88288ede3cc122a4702a44c"
+  },
+  {
+    "path": "code/WAVLTree/FullRegression.lean",
+    "bytes": 4281,
+    "sha256": "53969b64917dc448e00b811643ccc813423c0798380afacf93e3fe889d5dea0b"
+  },
+  {
+    "path": "code/WAVLTree/FullRepairOrder.lean",
+    "bytes": 4796,
+    "sha256": "89c7b3702dfbbf60203a3c777958627a331aa5fff41474a0866ac58bd650e3d9"
+  },
+  {
+    "path": "code/WAVLTree/FullRepairRank.lean",
+    "bytes": 6198,
+    "sha256": "ac7867537c4dacb5b096172860a4c50e020a4bbc57510ffebaf1812b3238862b"
+  },
+  {
+    "path": "code/WAVLTree/FullRepairRules.lean",
+    "bytes": 5122,
+    "sha256": "8f8a8f1c030680b6f9f530d3f566b30142fbbebf207de2047ae7fe0a3cc512d3"
+  },
+  {
+    "path": "code/WAVLTree/FullRepairTotal.lean",
+    "bytes": 6010,
+    "sha256": "8965da19d0b137715d58215cc14894a2dead9eab9c69d40de62370cba7acc453"
+  },
+  {
+    "path": "code/WAVLTree/FullRun.lean",
+    "bytes": 3428,
+    "sha256": "15b23da167b6888a04ea98405547cb8a1f0e9097694a93f17fe5625f745f084b"
+  },
+  {
+    "path": "code/WAVLTree/FullUpdateCorrect.lean",
+    "bytes": 8021,
+    "sha256": "ff53a3e96ca96684a5b2e0d4c38467d2b98eca1262be746dbb2bb8daa01625f4"
+  },
+  {
+    "path": "code/WAVLTree/FullUpdateTotal.lean",
+    "bytes": 4822,
+    "sha256": "c11dc815b08280c304ae770455cb0c6dd6c9ce0e101eceffbc35f54fe9be18b7"
+  },
+  {
+    "path": "code/WAVLTree/FullUpdates.lean",
+    "bytes": 6017,
+    "sha256": "9ee82ff4778ef4aea403d76cbf5d76d83635543bd50ba42bf72f3dd182ab1bea"
+  },
+  {
+    "path": "code/WAVLTree/GeneralWalkWeight.lean",
+    "bytes": 5135,
+    "sha256": "bf79508b6495e3cab5645d5c0e97b8c8088db4553bb8adf7e15f8a2b859e4900"
+  },
+  {
+    "path": "code/WAVLTree/GlobalDistanceResults.lean",
+    "bytes": 1722,
+    "sha256": "5998db96ffc6f1f8c7289c4728a5e3dc8b781f63b6c0c39a23aee231bcf1f711"
+  },
+  {
+    "path": "code/WAVLTree/GlobalRankCost.lean",
+    "bytes": 4087,
+    "sha256": "2145bd2d4776f9121f57477c7a16fbb488aee9ab92bcf93e5d198a37ed69f6d8"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayActivity.lean",
+    "bytes": 6651,
+    "sha256": "3dc7378db9e5cf1a38252bf3523c152df9641b58afa86c4ec4c27a631238ebbb"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayBranches.lean",
+    "bytes": 5542,
+    "sha256": "abc9210cae827ee22ded1e30f60532c1989e462726578df42ee2ef3484fdde29"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayExpectation.lean",
+    "bytes": 7319,
+    "sha256": "ec02f914092fd449a1d811b34b753fe862240203d675242477207007c7ea38ed"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayLabels.lean",
+    "bytes": 10399,
+    "sha256": "788a5f5f832beb8a66dc95d54ffa23d295933e5fdc9db0e29318ea591850d03e"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayLength.lean",
+    "bytes": 7022,
+    "sha256": "657eb6c682ae21cb925dc241bbe86e7e41ad7b273468a38d359dcfaaab19452e"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayLogBound.lean",
+    "bytes": 10215,
+    "sha256": "ff775b88e838c3a2da29a46e8b3ae2bc308cfe84868526ba87257392d99cfd11"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayMean.lean",
+    "bytes": 6598,
+    "sha256": "4a6d90a24cafda9989c4db9b7cefb5da43a12ed795828f5ece5b2bd5f946bf5a"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayNegative.lean",
+    "bytes": 8583,
+    "sha256": "fd3e189c4e77774eaa1972c61fb6439f720a60348d1a6e3c7fbde42808db6e93"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplaySource.lean",
+    "bytes": 6036,
+    "sha256": "2541b517939ceeb2aeda26b0902e1887d6805ab354d992a7fe6e24bb64829570"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayStatistics.lean",
+    "bytes": 5746,
+    "sha256": "0b11e561051b8c98b3327937c5d06e453981aacc6be660f827b84ab887ab9ab2"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplaySurvival.lean",
+    "bytes": 7899,
+    "sha256": "3753b720527450bdee028eda8d29ebc61534291bafa643fac2265b11fc8f4a77"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayTail.lean",
+    "bytes": 7240,
+    "sha256": "56b8b0eaf58e6839d59f0175925a6530dece54a1cef0aa6d5e301860b28a965f"
+  },
+  {
+    "path": "code/WAVLTree/GlobalReplayVariance.lean",
+    "bytes": 7466,
+    "sha256": "46de0f4fbcd4b8d2c729c3c1114b14fe7dee995599c97e23b91afb79671fe77e"
+  },
+  {
+    "path": "code/WAVLTree/GoldenDistanceComplexity.lean",
+    "bytes": 4387,
+    "sha256": "93016d74eaa125eefc73830fe2e2b7e1663371b99a4d6c28b53068c8c80c97ee"
+  },
+  {
+    "path": "code/WAVLTree/InsertionExtension.lean",
+    "bytes": 16062,
+    "sha256": "85bd948db27b265a84c717278ed01dc7689203afb69e7f1b0fad94b1b4a2b23f"
+  },
+  {
+    "path": "code/WAVLTree/IntegerLengthCertificates.lean",
+    "bytes": 11379,
+    "sha256": "ad7589642df14a7cf6568d3325e2f7422af2f766d49485b6fdde96c0a06dd37a"
+  },
+  {
+    "path": "code/WAVLTree/JointEnergyExtrema.lean",
+    "bytes": 3212,
+    "sha256": "6278140fae518eb316b6a39fa62ecfbcd0606b00634ffe724eb39b307b1abf1a"
+  },
+  {
+    "path": "code/WAVLTree/JointTargetBudget.lean",
+    "bytes": 14028,
+    "sha256": "1619a0258e72d2721c4ee84fcb4f89bd5d30c9ea232b7114ef7bd7926c971931"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowBridgeGeometry.lean",
+    "bytes": 8273,
+    "sha256": "5dd0ef48cd0bd857285c23dcb9713b020b8e99bf5753c6cfcd87a91e662fb4ff"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowBridgeLower.lean",
+    "bytes": 5199,
+    "sha256": "32d69f55c7205135a53506b0bcea42aeba17833521aac63140ce9838b0e7fe67"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowConvolution.lean",
+    "bytes": 7039,
+    "sha256": "3579259eb59b86d7fa96114cc6781c9a82e7b8dc085ae9ce0c97afbf2b072923"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowDeletionLabels.lean",
+    "bytes": 8872,
+    "sha256": "0feec953b5b6c9bdeb40c78e89bb7b5f29db5311e28d7316a6f0c36c1ed89c6a"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowEndpointMass.lean",
+    "bytes": 9405,
+    "sha256": "af0eedfd31d2105a56f53f603d7c94f23b270e91aa8bf139d3807bd86dc140ee"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowExactPadding.lean",
+    "bytes": 9261,
+    "sha256": "911169324d93efcf1849a13a405c3f409b71ca4e3088682ee62e5da2657f5d29"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowFamilySize.lean",
+    "bytes": 5522,
+    "sha256": "246a10746a48eec9ca38d103ef22a4e8074933af444aea4059b79b118a43acd2"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowFrontier.lean",
+    "bytes": 9369,
+    "sha256": "16c19e0dfc30cd8c3701a4bd1cc2f07b8f6403a697f33a0341722291f0d22530"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowLengthLower.lean",
+    "bytes": 8285,
+    "sha256": "d6447bb2e3c23e3401103d492a19e47f04baf513f40c7a081214942a90aac242"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowLogLower.lean",
+    "bytes": 5870,
+    "sha256": "e0b3a97aaaff3b12bbe1cc4310d722ca49eb80e877a35aa779e6ae0520ba0d03"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowPrefixBudget.lean",
+    "bytes": 5180,
+    "sha256": "eab32ceaf316c172c882ba622a1432c1106a1c0557d38d7ef9f3a312074bab76"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowReplayIdentity.lean",
+    "bytes": 5883,
+    "sha256": "ea6831b40349259c1f9e710a951198fff06d5fcecaeb5784bf1b146f77dca040"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowReplayKernel.lean",
+    "bytes": 7331,
+    "sha256": "e8aec32ec0fbfc8c72d68b52e40f164f148d116923ccba8c191ed286b4f11717"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowSpaceBudget.lean",
+    "bytes": 3798,
+    "sha256": "f192a8db6a4b559a8ccd82086c99a4fe6cb583c1d08582585913bbc3fa95b11e"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowTarget.lean",
+    "bytes": 4657,
+    "sha256": "7eb96e04903f5a527e627ceb6784c70899d3f43a61337fe8e17b8b7d92683c28"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowWindowScales.lean",
+    "bytes": 6654,
+    "sha256": "0c9dba117d04ff4a49c2f11acad375db5605a938c98de10fd40ab58604e5a603"
+  },
+  {
+    "path": "code/WAVLTree/LateWindowWordSemantics.lean",
+    "bytes": 3835,
+    "sha256": "17410d81e25ad404521b4b43ef25ebc99578192bb92575924866ade977baec40"
+  },
+  {
+    "path": "code/WAVLTree/LengthAmortized.lean",
+    "bytes": 5717,
+    "sha256": "35d5d021fd1a5c3871f014a888bdf73fb10839a6bb0fb73d800bfae4e3bee62d"
+  },
+  {
+    "path": "code/WAVLTree/LengthBaseEnergy.lean",
+    "bytes": 4849,
+    "sha256": "09371e2657b20765b6d0286b738b94ed6c7f0dbc28e4ba3bc621bde884b2061b"
+  },
+  {
+    "path": "code/WAVLTree/LengthCounterexamples.lean",
+    "bytes": 1605,
+    "sha256": "0a72826da4d0660c8a083aa3c8f2165b35ee4221b4f6c701d83f472b6197e61a"
+  },
+  {
+    "path": "code/WAVLTree/LengthEnergyExtremal.lean",
+    "bytes": 5863,
+    "sha256": "912b925fbfed0d59f7318f7be21e0101891535342fb8bb5241cd4ffd6315055d"
+  },
+  {
+    "path": "code/WAVLTree/LengthExponentResults.lean",
+    "bytes": 5116,
+    "sha256": "b6165154a9984143e89b3fc1fa22e1f44682f54ea575add1962bae33e741bd10"
+  },
+  {
+    "path": "code/WAVLTree/LengthFamily.lean",
+    "bytes": 8487,
+    "sha256": "e678462429e2a88a42e62a5220d5f8c4c60e788675bb62a4d228c5822ec0e226"
+  },
+  {
+    "path": "code/WAVLTree/LengthFibonacciUpper.lean",
+    "bytes": 11188,
+    "sha256": "913ec40884117012a910a9fd0462423b6feedacfded77f963ec7dc92ec1b4d3d"
+  },
+  {
+    "path": "code/WAVLTree/LengthProfilePruning.lean",
+    "bytes": 3816,
+    "sha256": "f5a3134c32a476bff6d0b5b799eb8161c32f92af8ba3325f8fd96f983d9c5776"
+  },
+  {
+    "path": "code/WAVLTree/LengthRankBudget.lean",
+    "bytes": 4229,
+    "sha256": "e037140fa5f28f6d0aeef3933dcc9c3c0026ced8d08e72735c6b96a21532eb63"
+  },
+  {
+    "path": "code/WAVLTree/LengthRecipe.lean",
+    "bytes": 8274,
+    "sha256": "b41bc8fa991e0f768c831d054f0cc8d65d84354d5ef6ff999b8098c73bb1911d"
+  },
+  {
+    "path": "code/WAVLTree/LengthResults.lean",
+    "bytes": 6928,
+    "sha256": "9a7ad2208654cbc3c0339a93154643860bee3d2420d242f65d7c08aece3d247b"
+  },
+  {
+    "path": "code/WAVLTree/LengthShiftEnvelope.lean",
+    "bytes": 14850,
+    "sha256": "91542a0d8e3c57f53435d6a3143106cdabc770089ef85171e650229c47793468"
+  },
+  {
+    "path": "code/WAVLTree/LengthStructure.lean",
+    "bytes": 9833,
+    "sha256": "c5827394b31b0809648ec046af7b0afb5edacad130302ff18a53af113a29827f"
+  },
+  {
+    "path": "code/WAVLTree/LinearDown.lean",
+    "bytes": 6077,
+    "sha256": "73e2e160ac3d31b43c753150059fd2aeec87cb5c4ea358b3049b82c4cec8f352"
+  },
+  {
+    "path": "code/WAVLTree/LinearRestoration.lean",
+    "bytes": 6550,
+    "sha256": "3098cf77bdf5b1d4717876ad7b6ad5856b9e4628967d2c8eefbef7dd2b84f105"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplayActivity.lean",
+    "bytes": 6947,
+    "sha256": "80e7b82e3618deee5598f0fafd446feada4b663a545924ec4b2704a971210e54"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplayBranches.lean",
+    "bytes": 5195,
+    "sha256": "f74d4a970e524181b93fc5e414cebee6024a15d7f9d54dd19a434dfd596daee0"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplayClock.lean",
+    "bytes": 4829,
+    "sha256": "b9ebf07e25f22ad81134ead4eaaf85be7bd6328994d88f0b80f95c28c534babc"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplayFrontier.lean",
+    "bytes": 6844,
+    "sha256": "5420d2aac3dffac479e518c74c707e7e0798851aa27abc579d29c1cba7df8e70"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplayHalfBudget.lean",
+    "bytes": 6630,
+    "sha256": "77553932bb813bfdabf98135f93bef84db758a78e4f98c36e03746567f7d51e2"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplayMean.lean",
+    "bytes": 4674,
+    "sha256": "4c1aa7c49cbe46100c3bc766e225b8344386f96d07d063ac174312f1e630f295"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplaySurvival.lean",
+    "bytes": 8301,
+    "sha256": "5941d383f8c0f6174ee826f67ffc22744d5d0153934971ccf31b8b4e51fa8525"
+  },
+  {
+    "path": "code/WAVLTree/MarkedReplayVariance.lean",
+    "bytes": 7702,
+    "sha256": "0903e5828ec6fa9dc300c7792e42884db45e86232c81326514c90e7dc29f353d"
+  },
+  {
+    "path": "code/WAVLTree/MirrorUpdates.lean",
+    "bytes": 13235,
+    "sha256": "79d7e2e181757a36521331d50b0f27517d2a20a930f5140d7dd18adf54ccbfb1"
+  },
+  {
+    "path": "code/WAVLTree/NILBranchObstruction.lean",
+    "bytes": 8616,
+    "sha256": "176b55898c898e76c9e84d5ca8f41183ebac105a47472b2372a8b0d9adcb811f"
+  },
+  {
+    "path": "code/WAVLTree/NILWeightedBound.lean",
+    "bytes": 13827,
+    "sha256": "0a2a0255f4a740223b50e617f59bdcdd6d0aa7f11971e099bccf7d332c24adf8"
+  },
+  {
+    "path": "code/WAVLTree/NegativeBallotCuts.lean",
+    "bytes": 8462,
+    "sha256": "aeea7d198aa7cc76587c7adf836844239448f0228674c946dae961075cae0195"
+  },
+  {
+    "path": "code/WAVLTree/OperationAccounting.lean",
+    "bytes": 10826,
+    "sha256": "3c3d68c9e09455beaa4723e4b6d2aeefae9b99af008fcd05b4bb19d88f955b0b"
+  },
+  {
+    "path": "code/WAVLTree/OperationCountRegression.lean",
+    "bytes": 6389,
+    "sha256": "47d7c96ebe58990bef221946a65412fd2b1a1419d84735cfde6a8b1862d0fc28"
+  },
+  {
+    "path": "code/WAVLTree/OptimalDistanceBounds.lean",
+    "bytes": 1605,
+    "sha256": "b996bef48189424cc21bc2244d3b187ac4530d11e70fed9bc19d57d8f9579a82"
+  },
+  {
+    "path": "code/WAVLTree/OptimalSpaceResults.lean",
+    "bytes": 12993,
+    "sha256": "2a7a5e49aeac16298f0a3b5dea1ebe3e52648df3177edc4001c073a2bbfb26e3"
+  },
+  {
+    "path": "code/WAVLTree/OptimalSpaceUpper.lean",
+    "bytes": 5594,
+    "sha256": "17e2403abdb57b44fc7d786f079fb5a57b95bf5134e5490db72cb1af4347bd1f"
+  },
+  {
+    "path": "code/WAVLTree/OrientedEnergy.lean",
+    "bytes": 18379,
+    "sha256": "6d4e1e229ec119408c6d2507d4b163f2ae38d0b2243c89cf276ee9ff06862148"
+  },
+  {
+    "path": "code/WAVLTree/OrientedPrograms.lean",
+    "bytes": 7409,
+    "sha256": "92456e0b4057fd9ec6eefad82f5e72c2a99457f90a5bafd00a02bb4413b03bc5"
+  },
+  {
+    "path": "code/WAVLTree/OrientedRestoration.lean",
+    "bytes": 13637,
+    "sha256": "60460da38daea000acad3e8b2a872cd6d92f2aa1e8965d3df964cce17d8e3a56"
+  },
+  {
+    "path": "code/WAVLTree/OriginalCertificateRegression.lean",
+    "bytes": 1301,
+    "sha256": "83c7f7454b24939da183ca2da11b1f9bfe4334e9325903ddcb4efa515fa7a460"
+  },
+  {
+    "path": "code/WAVLTree/OriginalLargeLabels.lean",
+    "bytes": 5543,
+    "sha256": "d624cd36b03d6be4dd082279cdcafc63f14db8f97957d461015ae9f94a49839e"
+  },
+  {
+    "path": "code/WAVLTree/OriginalReplayKernelFold.lean",
+    "bytes": 5640,
+    "sha256": "10476bbdc529834031f91494af774a294ada7294cf78957428ce8a0a31b1b1e5"
+  },
+  {
+    "path": "code/WAVLTree/OriginalWalkCubic.lean",
+    "bytes": 6728,
+    "sha256": "afa5bb43bea8acf4a64f2d57f5813b4b936eb06539b40956d21e7bf57bc8dcc2"
+  },
+  {
+    "path": "code/WAVLTree/OriginalWalkWeight.lean",
+    "bytes": 5103,
+    "sha256": "22598d7d9ad52cb5f949fc978e2b7e7a805ea5c067a0200da4fa357e6f8a85d1"
+  },
+  {
+    "path": "code/WAVLTree/ParetoScaleTransport.lean",
+    "bytes": 6569,
+    "sha256": "e7073635892882ca6f5bcc5ca9b3bc3970b13f634e3e95f13705c89ae0b5bf70"
+  },
+  {
+    "path": "code/WAVLTree/PeakDown.lean",
+    "bytes": 21786,
+    "sha256": "c365194e9a009d872e0bba244ea6b256bdf1766ed2b9f69a0a9d032952094ce6"
+  },
+  {
+    "path": "code/WAVLTree/PeakNilAccounting.lean",
+    "bytes": 19485,
+    "sha256": "6b2f73eff74e55a3224d70c58702e3921d18c4ff81d65b289106218b25db30ee"
+  },
+  {
+    "path": "code/WAVLTree/PeakNilGlobal.lean",
+    "bytes": 4173,
+    "sha256": "c2ef3342bb9cdff74452764e648cbc5409e098e5c45c14b61d932e5675ca289a"
+  },
+  {
+    "path": "code/WAVLTree/PeakProvenanceTrace.lean",
+    "bytes": 9149,
+    "sha256": "d09bb3215a9c6d5a15963b9fb0f8e32c459dd938acfba02347a8794d79820934"
+  },
+  {
+    "path": "code/WAVLTree/PeakSize.lean",
+    "bytes": 18041,
+    "sha256": "4d96af3d70129a089335cc054957edae9f0c5d1470b8419ac04ac198c12cf672"
+  },
+  {
+    "path": "code/WAVLTree/PositiveBallotCuts.lean",
+    "bytes": 8338,
+    "sha256": "c9312b17bea2d7721a3217f7b439fc853016a6b9991469b8047c13c405166185"
+  },
+  {
+    "path": "code/WAVLTree/Predecessor.lean",
+    "bytes": 4717,
+    "sha256": "42e14af70015c7d28df21125a002bc61bed602de85b42170f9b860a08dd90ccc"
+  },
+  {
+    "path": "code/WAVLTree/PredecessorAudit.lean",
+    "bytes": 300,
+    "sha256": "70d87c91933680d00b07b6a128de856def09294770aa2418d75343e4966eacd5"
+  },
+  {
+    "path": "code/WAVLTree/PredecessorContext.lean",
+    "bytes": 15323,
+    "sha256": "c88bc6f3555dedc469771e117b32ed4e2e3aaed59de7cfa1b9c78f9cca58a32b"
+  },
+  {
+    "path": "code/WAVLTree/PredecessorLocal.lean",
+    "bytes": 6262,
+    "sha256": "cdd954e1298eb75c034c3583d35d5bd0174bf6814f3d06e7a965417341db3927"
+  },
+  {
+    "path": "code/WAVLTree/ProfileErrorTransport.lean",
+    "bytes": 4435,
+    "sha256": "e0f84466ed8cfaf09d47928c4d7734e1da3c40ed3387fc7262da1fb8770d45c2"
+  },
+  {
+    "path": "code/WAVLTree/ProfileTransportCollision.lean",
+    "bytes": 15257,
+    "sha256": "f21bd4d418d968698712335e8d9ee93001b68a8c9ba39fd1297eea13bc5057ae"
+  },
+  {
+    "path": "code/WAVLTree/ProfileTruncationError.lean",
+    "bytes": 6277,
+    "sha256": "fb35f64a8248a564261f5607e40af2317b2441fa403e81ae0daabe58131a188c"
+  },
+  {
+    "path": "code/WAVLTree/PruningContexts.lean",
+    "bytes": 23495,
+    "sha256": "91e89957f600d388831663598ce09bc382a02b4864a36c0e2e67b80af647c963"
+  },
+  {
+    "path": "code/WAVLTree/PruningDown.lean",
+    "bytes": 10851,
+    "sha256": "54270e4ccf96c78250bc0afc89399573facd9a781f315c753b729b59171729fa"
+  },
+  {
+    "path": "code/WAVLTree/PruningRelations.lean",
+    "bytes": 3051,
+    "sha256": "170f75f17f2983683fc1e18909994ba2f86561d3e4e81f51bbe6cefb29ccaa37"
+  },
+  {
+    "path": "code/WAVLTree/QuadraticLengthReduction.lean",
+    "bytes": 3686,
+    "sha256": "c0926c88fa7f44c71657470855017f5cdc3a23d8aa94d1557e97e67cc0929d58"
+  },
+  {
+    "path": "code/WAVLTree/QuadraticProfileBudgets.lean",
+    "bytes": 12107,
+    "sha256": "feeec823801643d7b580b8863703e0d6e67d87c54c7b9981c42470310c9d0045"
+  },
+  {
+    "path": "code/WAVLTree/RaisingAVL.lean",
+    "bytes": 8387,
+    "sha256": "8e31848bbb302d334ec16e3df9dccd3ab29cb38ff7e6e87d8e5f65fedf2ca419"
+  },
+  {
+    "path": "code/WAVLTree/RaisingContexts.lean",
+    "bytes": 9055,
+    "sha256": "0b0909bf7db5181a231eae834883fa39ea663799b1463efb8336675c36a62ef1"
+  },
+  {
+    "path": "code/WAVLTree/RankDensityBudget.lean",
+    "bytes": 3457,
+    "sha256": "b7836c366e6d9a06cebcc9110598bbf43bbe1ab242ce2d527e4454b134acead2"
+  },
+  {
+    "path": "code/WAVLTree/RankShift.lean",
+    "bytes": 3269,
+    "sha256": "39a03a7795e3de732d1c63da97bb95e19684229f94c8c1ceda7c4e5094c0c517"
+  },
+  {
+    "path": "code/WAVLTree/RankShiftAudit.lean",
+    "bytes": 137,
+    "sha256": "b7d8365bb1870d651522276f0e913acc64875e5d6d468964b93ac2732ea3ce7a"
+  },
+  {
+    "path": "code/WAVLTree/RankShiftBounds.lean",
+    "bytes": 6109,
+    "sha256": "4cccac87a49b26632a9281416a70d8e8cb8d96ca56eae31096185828f3600f0d"
+  },
+  {
+    "path": "code/WAVLTree/RankShiftCost.lean",
+    "bytes": 2536,
+    "sha256": "688a9e03f844a58afda6722edf70d537f33edbbe5b48ed1567cabb024c5ca814"
+  },
+  {
+    "path": "code/WAVLTree/RankShiftCounterexample.lean",
+    "bytes": 7222,
+    "sha256": "b7be96ac1af61cb88e0628fd067e7d7aa1fc2873407e11d662c33aad81220220"
+  },
+  {
+    "path": "code/WAVLTree/RankShiftMixedBranches.lean",
+    "bytes": 79249,
+    "sha256": "ed6c73b28dd1232daa1485ea869b5378b607c4944a7c3aeb9ebd3746c5c66c69"
+  },
+  {
+    "path": "code/WAVLTree/RankShiftSpec.lean",
+    "bytes": 12279,
+    "sha256": "43f715b844ed1987d430c247ae6f620f275eb86dec955d8579dafea1e1f0d002"
+  },
+  {
+    "path": "code/WAVLTree/RankTokenLower.lean",
+    "bytes": 17524,
+    "sha256": "7dd769f58bd9573dc54453014d49c59eb15bed097839267db43d13c27334f152"
+  },
+  {
+    "path": "code/WAVLTree/RankedSizeInterpolation.lean",
+    "bytes": 5999,
+    "sha256": "2d9d6730d8585a5e630e64b69c3d9eb54e6e0089ce0f379bb6e0fce16b750e98"
+  },
+  {
+    "path": "code/WAVLTree/RationalEnergyCube.lean",
+    "bytes": 9231,
+    "sha256": "d01557e35c9b7e9483b38445a744b11faa70d9576c4ea3915833414175580b9c"
+  },
+  {
+    "path": "code/WAVLTree/RationalLengthResults.lean",
+    "bytes": 4956,
+    "sha256": "e361ad864382051621dd4a8011a3b57f8e332f552bc5db2e69aef39dfe2ce8ed"
+  },
+  {
+    "path": "code/WAVLTree/Reachability.lean",
+    "bytes": 6623,
+    "sha256": "6cfe8ebf50f8290e9641fdaec4c3d187e37da9df04d25942be0da952cf17f9fa"
+  },
+  {
+    "path": "code/WAVLTree/RealLengthLower.lean",
+    "bytes": 6346,
+    "sha256": "8d64dadab16a41afa8d6e73c2e49c4cc0ca4ed42e9d02853d358a1852f7d3db3"
+  },
+  {
+    "path": "code/WAVLTree/RealPellBridge.lean",
+    "bytes": 6360,
+    "sha256": "635d969cf23cf30aa147d9bcdfbc8a11c2a8cfae5193d9c39a2ce7ba9a99c17f"
+  },
+  {
+    "path": "code/WAVLTree/ReleasePeakTheta.lean",
+    "bytes": 4157,
+    "sha256": "9c36fab9f4f062649775a97d849f5bdd70dc3eb12b57b865e0040838e335ba78"
+  },
+  {
+    "path": "code/WAVLTree/ReplayAntidiagonal.lean",
+    "bytes": 3580,
+    "sha256": "d21eded9c512d12a7b3638857ee12c87fbd17dae21581585ce2008833ccc45be"
+  },
+  {
+    "path": "code/WAVLTree/ReplayAntidiagonalInt.lean",
+    "bytes": 2544,
+    "sha256": "5b875dff2b7dfa4dff801eb1d174e640969110fbe579d1ff399feb0d08dfe2c1"
+  },
+  {
+    "path": "code/WAVLTree/ReplayBandContribution.lean",
+    "bytes": 5861,
+    "sha256": "381af94f2eade57eb4b847ecf9a5fe0d90d1ff1fcb2a3699845fd64c53da30c7"
+  },
+  {
+    "path": "code/WAVLTree/ReplayBandDepthSum.lean",
+    "bytes": 2725,
+    "sha256": "5a1ad1be66a02972477b53b5942757fc3f3b6d6d59479c12eaf9b706b132cfcd"
+  },
+  {
+    "path": "code/WAVLTree/ReplayBandGrid.lean",
+    "bytes": 4024,
+    "sha256": "0edee2873ed11a8aa8b2e3a1623848c0196bda8a8a7f60277c3019223af97ae0"
+  },
+  {
+    "path": "code/WAVLTree/ReplayBandKernel.lean",
+    "bytes": 4274,
+    "sha256": "6d5e88b9e44fbdb50b2f7f4a6aaa249085359f09ca27a9049879814f3202fef6"
+  },
+  {
+    "path": "code/WAVLTree/ReplayBarrierSplit.lean",
+    "bytes": 7622,
+    "sha256": "af22e60b29c62d117389c71e258472c9a1434927590f1467b8b21fc76f66a712"
+  },
+  {
+    "path": "code/WAVLTree/ReplayBinomialKernel.lean",
+    "bytes": 3534,
+    "sha256": "54e8b5891127550fd3d730cfa6c6dd0df1db22364d3a1afa876534a6448cbf42"
+  },
+  {
+    "path": "code/WAVLTree/ReplayGeometricBudget.lean",
+    "bytes": 5163,
+    "sha256": "114febc216668319225570a914874b29e58507020a48f9eac72e7f21fa7e5e24"
+  },
+  {
+    "path": "code/WAVLTree/ReplayKernelDispersion.lean",
+    "bytes": 3076,
+    "sha256": "845fc3530f3545ca109a39dd3e530d33b357661abaf0bbbe5dadde4077c09582"
+  },
+  {
+    "path": "code/WAVLTree/ReplayKernelMode.lean",
+    "bytes": 3630,
+    "sha256": "a619a896d7e0f639c46dc167e6f960906da670d697baf0694765decf8e89b7b7"
+  },
+  {
+    "path": "code/WAVLTree/ReplayKernelPlateau.lean",
+    "bytes": 4643,
+    "sha256": "40cd65276c997b21fcacb3f67261c73f9d831e24f6d8ef2cc91181e1371af31a"
+  },
+  {
+    "path": "code/WAVLTree/ReplayKernelSmoothing.lean",
+    "bytes": 5429,
+    "sha256": "0067631fa2f56d190860ce23c773bceb75709dee4ccf975161e9d4ab2534ae6b"
+  },
+  {
+    "path": "code/WAVLTree/ReplayKernelSqrtBound.lean",
+    "bytes": 3556,
+    "sha256": "4f325baeaedfa9dfe138f7d81e5168ac3142c0653995540ced498ce2251efd73"
+  },
+  {
+    "path": "code/WAVLTree/ReplayLedgerBounds.lean",
+    "bytes": 3722,
+    "sha256": "cea7b978d1c7d60952a4cc4e7747b74d5da7244226661ac60ca4fcb5f52254f6"
+  },
+  {
+    "path": "code/WAVLTree/ReplayLedgerEndpointIdentity.lean",
+    "bytes": 3810,
+    "sha256": "7acd1c0843615377d7fdd40f8a77747d93bbd0cdbed0954e765a4f31d4446bd1"
+  },
+  {
+    "path": "code/WAVLTree/ReplayLedgerFibers.lean",
+    "bytes": 5325,
+    "sha256": "a7dba9b3d644c8afc4f360f2afb25f57952045207879a41c9d4fc8aed3eea0d7"
+  },
+  {
+    "path": "code/WAVLTree/ReplayLedgerLowIdentity.lean",
+    "bytes": 4096,
+    "sha256": "5edd77fb6a0731425ab52ae27aa8277c7ddfc5016558dec676d05a2294a6e2f2"
+  },
+  {
+    "path": "code/WAVLTree/ReplayLedgerWordIdentity.lean",
+    "bytes": 4380,
+    "sha256": "f507de2d5333883272921fc70496807252ba7f08437d659ee3a61e7e363e8c05"
+  },
+  {
+    "path": "code/WAVLTree/ReplayLowGlobalBudget.lean",
+    "bytes": 2730,
+    "sha256": "616ef2d350aac955911b573c47624e8b524bded83df6e69b8322e378d264ba9a"
+  },
+  {
+    "path": "code/WAVLTree/ReplaySourceClassSum.lean",
+    "bytes": 5870,
+    "sha256": "fcfdba974df9e2636fc208feb7539d09dc50a1b6627eb813007f89dcf5519575"
+  },
+  {
+    "path": "code/WAVLTree/ReplaySourceLedger.lean",
+    "bytes": 6490,
+    "sha256": "4151d3bdb56a85e4469ce0ddbf940fe290bc512fc2ef0733106949b06097e8f3"
+  },
+  {
+    "path": "code/WAVLTree/ReplaySourceSteps.lean",
+    "bytes": 4407,
+    "sha256": "31346d9acc5ca273e7ff27d0c446ae2a3f126747e67db4d2bb21aa5983be661a"
+  },
+  {
+    "path": "code/WAVLTree/SharpReplayComplexity.lean",
+    "bytes": 4532,
+    "sha256": "66649348554c7f4b5d43f185928c3b693282a2fb6dac61adc934ae81901956a2"
+  },
+  {
+    "path": "code/WAVLTree/SharpReplayLength.lean",
+    "bytes": 6326,
+    "sha256": "ddc0ed57aae27d2599c3af1dae188e264751d95d63f8a49c174182166abcab17"
+  },
+  {
+    "path": "code/WAVLTree/SharpReplayLogUpper.lean",
+    "bytes": 7979,
+    "sha256": "ddf99b52c58a1d3229d8b6bbd3707b492b42b3e6ba1f02aa2a9c9685004d28f5"
+  },
+  {
+    "path": "code/WAVLTree/ShortestDistance.lean",
+    "bytes": 12643,
+    "sha256": "8cac76a370746e9dc14f130054d85f9d50543950bde66d7e4e3fc406abb558df"
+  },
+  {
+    "path": "code/WAVLTree/ShortestExamples.lean",
+    "bytes": 10759,
+    "sha256": "ac6c99b9337495e9f92cf3796a400ff42b0e1ecc884ff6ec826f8c1cc0711954"
+  },
+  {
+    "path": "code/WAVLTree/SignatureGrowthObstruction.lean",
+    "bytes": 4133,
+    "sha256": "8a16562910b3fbc191ac39434bdc2a66faab25009740a211b09f859a92f14f69"
+  },
+  {
+    "path": "code/WAVLTree/SignatureTreeAutomaton.lean",
+    "bytes": 5112,
+    "sha256": "6c279786af00c9e06674b041ffcf6002837bfe75815869813747bbebfea6b38f"
+  },
+  {
+    "path": "code/WAVLTree/SimpleFamilyCounting.lean",
+    "bytes": 4429,
+    "sha256": "3c7ebd11191c237c9752979a4491c1073aa97f767c26f2ae35913c34bcce2999"
+  },
+  {
+    "path": "code/WAVLTree/SkewPellGrowth.lean",
+    "bytes": 5351,
+    "sha256": "6a6c2eb63b70eea319be81e992c28c31a5a57b64b2a1d97707d9e84c99eeb7dc"
+  },
+  {
+    "path": "code/WAVLTree/SkewThresholdTargets.lean",
+    "bytes": 8649,
+    "sha256": "4c247495ed21e185d64b5af4dfa013c62b91cb6b6f7b94233bc0672596b9d414"
+  },
+  {
+    "path": "code/WAVLTree/SmallFactorLength.lean",
+    "bytes": 7523,
+    "sha256": "de7cfcb047e29374dab0ba81f03ae43de3281fab2ff6d27a0ab668ada3538380"
+  },
+  {
+    "path": "code/WAVLTree/SmallFactorOriginalLabels.lean",
+    "bytes": 3884,
+    "sha256": "3c12f1f7d0d427586b933188fb9a4ba23b4bf88a20ac32813d6dabf7c8a1891e"
+  },
+  {
+    "path": "code/WAVLTree/SpaceToDistance.lean",
+    "bytes": 6382,
+    "sha256": "8bf52cf9abc3c66d9b1cd4c34cb59fee045851db97bb66960cae4e51e13032be"
+  },
+  {
+    "path": "code/WAVLTree/StoppedPrefixAnalysis.lean",
+    "bytes": 9947,
+    "sha256": "78e86028727f5ba5ae465607d90bf654713af133a06c32fc7adeac538fa5804c"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayCounts.lean",
+    "bytes": 4472,
+    "sha256": "57225e8fbc01bb86eade5d897b347b708fb1d90c5a3634a185ec4dc3cde4ffc5"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayCutoffLocal.lean",
+    "bytes": 1702,
+    "sha256": "7508db7c6eb2f6c24b2ff793c21e03e9c65f8550383932f12bce75823dade782"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayEndpointMass.lean",
+    "bytes": 4708,
+    "sha256": "2097baa77452e179273650d324dedf4672faec230803832e756586420c2882d1"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayEndpointRecurrence.lean",
+    "bytes": 7181,
+    "sha256": "c73d7f10bff971802cd58f718540528c9bbb7b99eb7c1ccbca6422a1325c1bc1"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayJointLocal.lean",
+    "bytes": 4181,
+    "sha256": "59655417da20cf96a74738a18f388b7e186ea807c98a555bafb5349992d6a5c4"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayMidpoint.lean",
+    "bytes": 5211,
+    "sha256": "2bec0ea25deadb09793735da6b23fac28f271bf72a01c11ddc66c6def8ab4541"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayWordLegality.lean",
+    "bytes": 4948,
+    "sha256": "afecac826ad8e26c38071cbb05410ce2cb7cf13687281a58072479e28b2dddd2"
+  },
+  {
+    "path": "code/WAVLTree/StrictReplayWordMass.lean",
+    "bytes": 8348,
+    "sha256": "13d2d240c8ea1de0bb08be86560d099376b17d50943189936d7882da7694886b"
+  },
+  {
+    "path": "code/WAVLTree/StructuralRealBounds.lean",
+    "bytes": 4780,
+    "sha256": "cd6ba73155115df947041d60351a52f005f4ed20c90af3ddca8759bba3e06156"
+  },
+  {
+    "path": "code/WAVLTree/TargetEnergyCubic.lean",
+    "bytes": 10082,
+    "sha256": "92d5b568ccc7a92a00332ce760fc0c616c481deb9b800f21b9f80ea0860e3119"
+  },
+  {
+    "path": "code/WAVLTree/TargetEnergyPruning.lean",
+    "bytes": 4708,
+    "sha256": "e367a16e6c1bc6fbee83414df0887b67c94659d1cce3e65888da0725fc70e7ee"
+  },
+  {
+    "path": "code/WAVLTree/TargetEnergyQuadratic.lean",
+    "bytes": 10228,
+    "sha256": "ec14cc384961cd43c4ad312b8ccede3aad4a2dfefed2654e8e3c04b6101846f8"
+  },
+  {
+    "path": "code/WAVLTree/TargetHCounterexample.lean",
+    "bytes": 7031,
+    "sha256": "5c5508cdd756be8292f9ae083bb0ebaba503406421ec3ed7b393243fdb0bc622"
+  },
+  {
+    "path": "code/WAVLTree/TargetHLengthBridge.lean",
+    "bytes": 4674,
+    "sha256": "d79feff4280fa0f4a2afd630c3a7df2b273d7e850413baa479e595f60f8be478"
+  },
+  {
+    "path": "code/WAVLTree/TargetLengthBounds.lean",
+    "bytes": 5079,
+    "sha256": "693390926edbca4a2783f1b760d0e8be79a87145b3404162bf051b85b0a77e43"
+  },
+  {
+    "path": "code/WAVLTree/TargetPathPartition.lean",
+    "bytes": 6604,
+    "sha256": "8860a10b66df3c756fe53a23d7804436d70e9179be3b878e7aeec50a832a2af9"
+  },
+  {
+    "path": "code/WAVLTree/TargetPruning.lean",
+    "bytes": 6532,
+    "sha256": "bb77dc517a50643e914675c381227dfbbab65dd0871308c87a6e80a2afe186b1"
+  },
+  {
+    "path": "code/WAVLTree/ThresholdLength.lean",
+    "bytes": 8786,
+    "sha256": "a26feaa68d7e00d74be78b8984dfae7c39af5b60ee33c25c4f3993581a6a1d61"
+  },
+  {
+    "path": "code/WAVLTree/ThresholdSpaceFamily.lean",
+    "bytes": 13521,
+    "sha256": "f8190dae3d2720f3831483ac6fb26ebcec49fc83ed14cc8b4f7727a15305519b"
+  },
+  {
+    "path": "code/WAVLTree/Update.lean",
+    "bytes": 19808,
+    "sha256": "56405e9ba2359e38be290a2fb26923bd3fb3a0819778c0fa38450277a91a4bbc"
+  },
+  {
+    "path": "code/WAVLTree/WalkForkBound.lean",
+    "bytes": 3631,
+    "sha256": "9c0428f3a1985afa2927fa1cfa09e882798246464fa4b1f305ff0e6d08886862"
+  },
+  {
+    "path": "code/WAVLTree/WalkLengthUpper.lean",
+    "bytes": 5583,
+    "sha256": "7b7e277342ad58f46fe12ceb6fe50aaed545c99dfb47c6d8e14a554b33efa408"
+  },
+  {
+    "path": "code/WAVLTree/WeightedRankBudget.lean",
+    "bytes": 10224,
+    "sha256": "d809ec8c6766af2629e3fc2d467b74713af3b1690595c2dc0eb8e0c19e3c7f96"
+  },
+  {
+    "path": "code/WAVLTree/WorstRecipeLength.lean",
+    "bytes": 4782,
+    "sha256": "e9e500c7e24e7e033c460ca96e13976cccf1b497137f2bcddcf795bce5d61b5d"
+  },
+  {
+    "path": "code/lake-manifest.json",
+    "bytes": 3160,
+    "sha256": "b7866af79a4bcc489d2860eb292b19e345b4947c337d8cfc992ab604d01e3d6f"
+  },
+  {
+    "path": "code/lakefile.toml",
+    "bytes": 239,
+    "sha256": "475087e68fa3ba01bfeada09e5ac065efc0767e8281823125168979c526b51b4"
+  },
+  {
+    "path": "code/lean-toolchain",
+    "bytes": 25,
+    "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+  },
+  {
+    "path": "code/tools/CheckBridges.lean",
+    "bytes": 3367,
+    "sha256": "2af86a1d9cd4899f402a67d6b70219dc048b621293cd1003a6a5211d107e4098"
+  },
+  {
+    "path": "code/tools/CheckEnvironment.lean",
+    "bytes": 1903,
+    "sha256": "2d852673f42ae59cd1c44836937d8a91f8a9302d7d7a18b01fb70e3e86fb3567"
+  },
+  {
+    "path": "code/tools/CheckStatements.lean",
+    "bytes": 1492,
+    "sha256": "351478353678233fe408983e7b61fc2575e59671b7a20468704c8bdcf84c5afd"
+  },
+  {
+    "path": "examples/replay-results.json",
+    "bytes": 2560,
+    "sha256": "b6a77f53cb71e6ad1f357dccb58f89b67296e5f4e487739a2ccc87f380b52695"
+  },
+  {
+    "path": "examples/replay.py",
+    "bytes": 13669,
+    "sha256": "270e6b9f3f9393278669272d8a326840a72235cef780f2f9ad21107a2d51a2e0"
+  },
+  {
+    "path": "paper/COPYRIGHT.md",
+    "bytes": 570,
+    "sha256": "5111debf8b26836741038fa0cf0f64370f662a203ca8a4f5973ca202a51d4b1d"
+  },
+  {
+    "path": "paper/main.bbl",
+    "bytes": 2886,
+    "sha256": "27ae4c3784dc312ceea0068df108f7569d343cc7368d0d041720d71d84545a36"
+  },
+  {
+    "path": "paper/main.pdf",
+    "bytes": 469016,
+    "sha256": "84db8cc2889c8b686beb74f3fd90a1ca947c08fd4dc613ae3b5f2c47caa14425"
+  },
+  {
+    "path": "paper/main.tex",
+    "bytes": 7519,
+    "sha256": "9095ab2b6e5d7fcc940f600d8d38586fc78d02e93901fdfd745ebe1728f65f80"
+  },
+  {
+    "path": "paper/original-costs.tex",
+    "bytes": 9839,
+    "sha256": "b64e34783e6267417757cdc7a1f53691743098e72c720294aeb334c7a3cb9785"
+  },
+  {
+    "path": "paper/references.bib",
+    "bytes": 3297,
+    "sha256": "4e401ea102d0701f113b88c4ac8870579cb35e81860ea61857635e36891bfc1c"
+  },
+  {
+    "path": "paper/related-and-artifact.tex",
+    "bytes": 6302,
+    "sha256": "5bd370ed48aed6cdc36e42d931016433d9b440455acf78a20490c915fe111753"
+  },
+  {
+    "path": "paper/replay-estimates.tex",
+    "bytes": 9348,
+    "sha256": "e60a2c1ab57cf7dbd747619fd6c03962d3a0e0fd7a8e617b12fbcee7cfc18eef"
+  },
+  {
+    "path": "paper/sharp-length.tex",
+    "bytes": 10901,
+    "sha256": "4726770e3d58a4f6db8d14559e128ba754ea51e6810cc00e9fe23a973c70eb03"
+  },
+  {
+    "path": "paper/shortest-distance.tex",
+    "bytes": 13286,
+    "sha256": "ff4acdef66cf1fa7ab3e16d35b3e66b188d3a503357922ea7bc0a36d570a1da6"
+  },
+  {
+    "path": "paper/updates-and-construction.tex",
+    "bytes": 11351,
+    "sha256": "245adfa4cce7999cd4e3684bfea1ca75be247520bd919071648933b993de0ce3"
+  },
+  {
+    "path": "paper/window-estimates.tex",
+    "bytes": 5123,
+    "sha256": "58a38abb532eb676eb859f47a9a0b678e5df682ecea25a138acb5eb7b408ea3e"
+  },
+  {
+    "path": "tools/verify.py",
+    "bytes": 6723,
+    "sha256": "5eb2565d53248dcdd6f336394012b840a8427eaf7d7478bd207381c5abb9d7c5"
+  },
+  {
+    "path": "verification/CheckStatements.log",
+    "bytes": 10385,
+    "sha256": "f42b2fb732d0909f380c886e253c4061ce7dcf1df31ff96e67e05490b46ffed5"
+  },
+  {
+    "path": "verification/dependency-pins.log",
+    "bytes": 452,
+    "sha256": "f0b6e540aec898b2dd7d8ba52003edaafd0326268a1e2a8b7aef2a553a72d50a"
+  },
+  {
+    "path": "verification/final-code.sha256",
+    "bytes": 31338,
+    "sha256": "9fe6eeadd8e05f01c8cdeba8cfbc07b549befc52a54749a4fb80b6327548d8c5"
+  },
+  {
+    "path": "verification/kernel-summary.json",
+    "bytes": 1031,
+    "sha256": "af8be75f112b77673ed40d7144acea7b6f644cc963458ff9f572e682e1c3884b"
+  }
+]

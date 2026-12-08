@@ -1,0 +1,119 @@
+\section{Related work and scope}\label{sec:related}
+
+\paragraph{Rank-balanced trees.}
+The WAVL invariant and the basic bottom-up repair rules are due
+to Haeupler, Sen, and Tarjan \cite{hst,hst-wads}. Their analysis
+bounds the number of repair steps and relates the possible height
+to both present size and update history. Theorem~4.3 bounds height
+in terms of the number of historical insertions. Its proof gives
+the underlying rank inequality: a node of rank $r$ has an assigned
+history-dependent count of at least $F_{r+3}-1$. This already
+yields the exponent $2\log_2\phi$ as a lower-bound mechanism on
+targets of root rank $2\log_2 n-O(1)$. The present lower bound
+expresses an insertion requirement as the capacity of the current
+tree alone and proves its complete-call monotonicity, with exact-size
+interpolation. In particular, it provides the rank-to-history
+inequality through a static function, the issue raised after
+Theorem~4.3. The matching upper bound requires a construction
+for every prescribed state. The Fibonacci completion and its linear
+rank decrease supply this part.
+
+Genser \cite{genser} verifies WAVL insertion and deletion, termination,
+and amortized costs with LiquidHaskell. Our verification asks the
+converse kind of question: which exact legal states can these updates
+produce, and at what cost can one prescribe a target? It uses a
+relation for the standard calls and proves end-to-end properties of
+specific programs in that relation.
+
+\paragraph{AVL construction.}
+Pfaff's \emph{GNU libavl} records level-order insertion as
+a way to preserve a prescribed AVL shape \cite[Exercise~5.4.4-5]{pfaff}.
+Amani, Lai, and Tarjan \cite[Theorem~1]{amani} give a proof that an
+arbitrary AVL tree can be built from empty with one insertion per
+target key and no rotations. Their proof also uses a one-layer
+truncation and controlled insertion back to the target. We use
+these facts for the AVL base and the upward half of the construction.
+The downward program, its compositional boundary at a WAVL
+parent, and its use for an arbitrary deepest $(2,2)$ are the
+additional steps needed here.
+
+\paragraph{Extremal WAVL states.}
+The public abstract of Ahona's 2026 Princeton thesis \cite{ahona}
+reports dynamic constructions of arbitrarily tall WAVL families,
+including a family with $(2,2)$ internal configurations. It also
+reports an attempt at a history-independent height argument.
+The repository marks the full text restricted and we could inspect
+only the public record and abstract. Our comparison is limited to
+those public statements, in particular for the relationship between
+its history-independent argument and \cref{sec:capacity}.
+
+\paragraph{Red--black trees.}
+Cameron and Wood \cite{cameron-wood} study insertion reachability in
+a red--black model using simple insertion and promotions. Mantler and
+Cameron \cite{mantler-cameron} give standard-insertion constructions of
+red--black shapes, with output colors allowed to differ from a
+prescribed coloring. The specified-color CLRS construction in
+\cite{he-redblack} uses temporary keys and a one-node prune--restore
+induction. The present construction uses the same general strategy
+of synthesizing a predecessor, but induction is on the number of
+$(2,2)$ nodes. A predecessor can grow, and all ranks must match in
+the target. The static association of WAVL ranks with red--black
+colors does not give a simulation between the two update algorithms.
+
+\paragraph{Resource and model limits.}
+The peak minimization problem remains open in the sense of a matching
+worst-case order. The trivial lower bound is $n$, and the Fibonacci
+construction gives an upper bound of order $N^\eta$.
+The worst shortest distances in \cref{thm:optimal} do not determine
+either distance for an individual target. The proofs concern the
+basic bottom-up model of \cite{hst}, distinct-key set updates, and
+auxiliary rational keys. The counts measure complete update calls
+and live tree nodes. Comparison costs, rational bit lengths, space
+used to compose a script, and implementation storage are separate
+quantities.
+
+\section{Formalization and reproduction}\label{sec:artifact}
+
+The accompanying Lean project has one frozen baseline for the
+construction, its exact costs, the Fibonacci construction, and
+both update models. The state representation stores each key, rank,
+and ordered child. A run is indexed by its source, operation list,
+and exact endpoint. A state trace supplies the tree after each
+complete update. The restricted model is embedded in the full
+model by a theorem about those same operation lists.
+
+\begin{center}
+\begin{tabular}{@{}p{0.31\linewidth}p{0.63\linewidth}@{}}
+\toprule
+Mathematical result & Lean declaration (within \code{WAVLTree})\\
+\midrule
+\cref{thm:reach} & \code{wavl_reachable}, \code{Full.full_reachable}\\
+\cref{thm:optimal} & \code{worstShortestDistance_golden_theta}, \newline
+  \code{Full.full_worst_distance_theta}\\
+\cref{thm:peak} & \code{OriginalSpaceWitness.weight}, \code{maxSpace_matching}, \newline
+  \code{worstOriginalPeak_theta}\\
+\cref{thm:length} & \code{worstRecipeLength_sharp_theta}, \newline
+  \code{wavl_exact_size_sharp_complexity}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The artifact includes a more detailed statement index for intermediate
+lemmas and their source locations. It also includes a stand-alone
+transcription of the bottom-up algorithm for finite replay, with both
+binary deletion choices. This tests the two constructions on small
+trees, including their actual endpoints, and tests the complete-call
+capacity bound on each update in the finite sample. The Lean results
+are general proofs, while replay supplies an independent finite
+check on the translation of the rules and on the counted schedules.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The fewest updates needed for a prescribed WAVL state have worst-case
+order $(n+1)^{2\log_2\phi}$ in both bottom-up models. The Fibonacci
+extension achieves this bound without rotations, and the current-tree
+capacity supplies the lower bound even when rotations and internal-key
+deletions are available. The original predecessor construction gives
+independent exact length and peak formulas and has a larger worst
+update count. Minimizing the live-node peak over all constructions
+still lacks matching worst-case bounds.

@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{enumitem}
+\usepackage{aliascnt}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\hypersetup{
+  pdftitle={Exact Reachability and Worst-Case Shortest Update Distance in Weak AVL Trees},
+  pdfauthor={Yifei He},
+  pdfsubject={Exact WAVL construction, peak live size, and shortest update distance},
+  pdfkeywords={weak AVL trees, bottom-up updates, exact reachability, Lean}
+}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=3pt}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\crefname{lemma}{lemma}{lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\NIL}{\varnothing}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\is}{\mathbf 1}
+\newcommand{\choosezero}[2]{\binom{#1}{#2}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title{Exact Reachability and Worst-Case Shortest\\
+Update Distance in Weak AVL Trees}
+\author{Yifei He\\Zhejiang University}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How many updates are needed to construct a prescribed weak AVL search
+tree from empty, including its keys, ordered shape, and ranks?
+We prove that the worst shortest update distance on $n$ nodes is
+$\Theta((n+1)^{2\log_2\phi})$, where $\phi$ is the golden ratio,
+both for the basic bottom-up algorithm and for a rotation-free
+subsystem. Sparse AVL extensions and a linear rank decrease supply
+the rotation-free upper bound. A capacity computed from the current
+tree gives the matching lower bound for the full algorithm at every
+sufficiently large exact size. The construction starts from a
+predecessor at a deepest $(2,2)$ node. This method reaches every
+finite legal target over the rationals using insertions and deletion
+of current rank-zero leaves. For the original construction we give
+exact counts. Its worst peak of live nodes is
+$\Theta((n+1)^{\log_3 6})$, and its worst update count is
+$\Theta((n+1)^\gamma/(1+\ln(n+1))^\kappa)$, where
+$\gamma\approx2.031801$ and $\kappa\approx0.692209$.
+The constructions, counts, and asymptotic theorems are formalized in Lean.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A weak AVL (WAVL) tree stores a rank at each node. The update algorithm
+maintains constraints on rank differences, while the shape alone can
+admit several legal assignments of ranks \cite{hst}. For the three
+keys $-1,0,1$, for example, the balanced shape with root $0$ admits a
+root of rank $1$ or $2$, with leaves of rank zero. Insertions from
+empty produce the rank-$1$ version. The rank-$2$ version is reachable
+by inserting $0,-1,1,-2$ and deleting $-2$. The fourth insertion
+promotes the left subtree and the root. The deletion demotes the left
+subtree to a leaf, while the root stays at rank $2$.
+
+This example suggests a way to construct a prescribed $(2,2)$ node.
+Find an update that decreases one child by one rank and stops at the
+parent. The difficulty is arranging this boundary decrease without
+changing any other part of the target, and then constructing its input
+from empty. We solve the first problem by controlling rank changes
+throughout a local program. For the second, working backwards at a
+deepest $(2,2)$ node reduces the number of such nodes, even when it
+increases the tree size. The resulting construction is simple enough
+to analyze exactly. Its expense also points to a different
+construction for the shortest-distance question. The central result
+is that using rotations does not improve the order of the worst
+shortest distance. An upper bound must construct every target,
+whereas a lower bound must apply to every update script reaching a
+suitable target of each large size.
+
+\paragraph{Quantities.}
+For a target $T$, write $n=|T|$ and $N=n+1$. The original construction
+always lifts the left child at a deepest $(2,2)$ and uses the
+rank-shift program of \cref{sec:construct}. Let $P(T)$ be the peak
+number of live tree nodes and $L(T)$ the number of complete updates
+for this construction. Both numbers are independent of the choice
+among equally deep nodes. We write $P_{\max}(n)$ and $L_{\max}(n)$
+for their maxima over legal targets of exact size $n$.
+
+For an update model $\mathcal M$, let $d_{\mathcal M}(T)$ be the
+minimum number of calls from empty to $T$, and let
+$D_{\mathcal M}(n)=\max_{|T|=n} d_{\mathcal M}(T)$. The models are
+$\mathcal R$, the leaf-deletion rotation-free subsystem, and
+$\mathcal F$, the full basic bottom-up HST model. A separate
+optimization would minimize the peak for each target before taking
+the maximum. We give an upper bound for that quantity and leave its
+matching order open.
+
+\begin{theorem}[Exact reachability]\label{thm:reach}
+Every finite legal WAVL search tree with rational keys is reachable from
+empty in $\mathcal R$. The final tree has exactly the prescribed keys,
+left and right subtrees, and ranks.
+\end{theorem}
+
+\begin{theorem}[Worst shortest distance]\label{thm:optimal}
+Let $\phi=(1+\sqrt5)/2$ and $\eta=2\log_2\phi$. There are
+$c,C>0$ and $n_0$ such that for every integer $n\ge n_0$,
+\[
+ cN^\eta\le D_{\mathcal F}(n)\le D_{\mathcal R}(n)\le CN^\eta .
+\]
+The upper bound can be realized by a rotation-free construction
+with live-node peak $O(N^\eta)$.
+\end{theorem}
+
+\begin{theorem}[Peak of the original construction]\label{thm:peak}
+For each original missing-child slot $e$, let $k_e$ count the left
+edges from $(2,2)$ nodes on its target path. Then
+\[
+ P(T)+1=\sum_e 2^{k_e},\qquad P(T)\le3n^2,\qquad
+ P_{\max}(n)=\Theta(N^{\log_3 6}).
+\]
+The two sides of the asymptotic bound hold at every sufficiently
+large exact size.
+\end{theorem}
+
+\begin{theorem}[Length of the original construction]\label{thm:length}
+Let
+\[
+ h(t)=-t\ln t-(1-t)\ln(1-t),\qquad h(\theta)=\tfrac12\ln2,\qquad
+ s(1+s)^{1-\theta}=2^{-1/2},
+\]
+where $\theta\in(1/10,1/9)$ and $s\in(7/15,1/2)$ are the unique
+solutions in those intervals. Define
+\[
+ \gamma=-2\log_2 s,\qquad
+ \kappa=\tfrac12+\frac{\ln(1+s)}{\ln((1-\theta)/\theta)} .
+\]
+Then
+\[
+ L_{\max}(n)=\Theta\!\left(\frac{N^\gamma}{(1+\ln N)^\kappa}\right).
+\]
+For every sufficiently large exact size, the lower bound is
+attained in order by an actual run of the same original construction.
+\end{theorem}
+
+The upper and lower bounds in \cref{thm:optimal} concern shortest
+distance. Inclusions of update relations imply
+$d_{\mathcal F}(T)\le d_{\mathcal R}(T)$ for each $T$.
+The theorem matches their worst orders and makes no claim of
+pointwise equality. In particular, the exponent in \cref{thm:length}
+measures the cost of repeatedly invoking one local program. The
+optimized construction avoids that repeated work.
+
+\input{updates-and-construction}
+\input{shortest-distance}
+\input{original-costs}
+\input{sharp-length}
+\input{related-and-artifact}
+
+\appendix
+\crefalias{section}{appendix}
+\input{replay-estimates}
+\input{window-estimates}
+\bibliographystyle{plain}
+{\raggedright
+\bibliography{references}}
+\end{document}

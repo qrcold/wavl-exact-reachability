@@ -1,0 +1,211 @@
+\section{Finite walk estimates for the upper bound}\label{app:walk}
+
+All estimates in this appendix concern finite sums on a finite
+tree or on finite Bernoulli words. Constants may depend on
+the fixed $\theta,s,z$.
+
+\begin{lemma}[Unweighted source sum]\label{lem:unweighted}
+For a legal subtree $U$, let $F(U)=\sum_{w}\prod_{e\in w}a_e$,
+where $w$ ranges over its actual node positions. Then
+$F(U)\le C\delta(U)$.
+\end{lemma}
+
+\begin{proof}
+The recurrences are $F(\NIL)=0$ and $F=1+\sum a_eF_e$.
+By \eqref{eq:edge}, $a_e=q_e^{1-\beta}c_e^\beta$.
+H\"older's inequality gives
+\[
+ \sum_e a_e\delta(U_e)^\beta
+ \le \left(\sum_e q_e\right)^{1-\beta}\delta(U)^\beta .
+\]
+Add a constant $D=1/(2s+s^2-1)>0$ to $F$. At a neutral
+parent $F+D$ is exactly the weighted sum of the two child
+values of $F+D$, since the weights sum to $2s+s^2$.
+At a strict parent the discrepancy is $1+D-D\sum_e a_e$,
+which is at most $1+D$. Let
+$\rho_0=(3/4)^{1-\beta}<1$. Choose $C'\ge D$ with
+$C'(1-\rho_0)\ge1+D$. The weighted child bounds then sum
+to at most $C'\rho_0\delta^\beta$, leaving room for the
+discrepancy because $\delta\ge1$. Induction gives
+$F+D\le C'\delta^\beta$ and hence the claim.
+\end{proof}
+
+\subsection{A scalar walk estimate}
+
+For a centered walk with steps $p$ and $p-1$ of
+probabilities $1-p$ and $p$, respectively, fix $p$ in $(0,1)$.
+From credit $x\ge0$ the probability of staying nonnegative for
+$d$ steps is $O((x+1)/\sqrt d)$. To see this, stop also upon
+reaching $R=\sqrt d$. When $x\ge R$, the stated upper
+bound follows from probability at most one. Otherwise at the
+bounded stopping time $\tau$, terminal credit satisfies
+$-1\le X_\tau\le R+1$. The martingale identities
+$\mathbb E X_\tau=x$ and
+$\mathbb E X_\tau^2=x^2+p(1-p)\mathbb E\tau$
+follow by summing the conditional one-step identities.
+Since $X_\tau+1\ge0$ and is at least $R$ on upper exit,
+the first identity bounds that exit probability by $(x+1)/R$.
+Also $X_\tau^2\le 1+(R+1)(X_\tau+1)$, so the second
+identity bounds $\mathbb E\tau$ by $O((x+1)(R+2))$.
+The event of using all $d$ steps has probability at most
+$\mathbb E\tau/d$. The two events cover survival without
+the upper barrier, which gives the stated bound.
+Stopping only on falling below zero also gives
+\begin{equation}\label{eq:scalar-moment}
+ \mathbb E[(X_d+1)\is_{\{\text{survives }d\}}]\le x+1,
+\end{equation}
+since every terminal $X_\tau+1$ is nonnegative.
+
+We use the elementary binomial point estimates: for fixed
+$u\in(0,1)$ the maximum point probability at $m$ trials is
+$O(m^{-1/2})$, and probabilities within $O(\sqrt m)$ of
+$um$ are $\Omega(m^{-1/2})$, uniformly for a fixed window
+constant. The maximum is at $\lfloor(m+1)u\rfloor$ by the
+ratio of successive masses. Stirling's bounds there and
+in the stated window give the estimates: for $k/m=x$
+bounded away from $0,1$, the mass is comparable to
+$m^{-1/2}\exp(-m[x\ln(x/u)+(1-x)\ln((1-x)/(1-u))])$,
+and the exponent is bounded in the window by Taylor's
+theorem. Finitely many small $m$ can be absorbed into
+the constants for the upper bound.
+
+Consider a walk of length $d$ that survives from $x\ge0$
+and ends in $[y,y+W]$, $y,W\ge0$. Split the word into three
+blocks of lengths comparable to $d$. The first must survive
+from $x$. The last, read backwards with negated increments,
+must survive from $y+W$. For each choice of these two
+blocks the middle block's endpoint is constrained to an
+interval of width $W$, containing at most $W+2$ integer
+step counts. The independent block weights and the two
+survival bounds prove
+\begin{equation}\label{eq:scalar-local}
+ \Pr(\text{survives and ends in }[y,y+W])
+ \le C\,\frac{(x+1)(y+W+1)(W+2)}{d^{3/2}} .
+\end{equation}
+Negating and reversing the last block exchanges $p$ and $1-p$.
+The bound includes small $d\ge1$ by enlarging $C$.
+
+\subsection{A walk stopped at a fixed number of neutral steps}
+
+Walk on the actual tree, using probabilities $q_e$ at neutral
+nodes and $zq_e$ at strict nodes. At a strict node the
+missing mass $\epsilon=1-\sum zq_e$ stops at credit $b_+$,
+where $b_+=\max(b,0)$. Stop also at a NIL or after a prescribed
+number $d$ of neutral steps. Strict edges do not spend any
+of these $d$ steps. We may include an upper stopping barrier
+$R$. At state $(U,b)$ use the potential
+\[
+ \Psi(U,b)=e^{-\ell b/2}\sqrt{\delta(U)} .
+\]
+By Cauchy--Schwarz and \cref{eq:edge,eq:density}, the sum of
+the next live weights times the corresponding potentials is
+at most $\Psi$ at a neutral node and at most $\rho\Psi$ at a
+strict node, with $\rho=z\sqrt{3/4}<1$. For example that sum,
+after removing $e^{-\ell b/2}$, is
+$z\sum_e\sqrt{q_ec_e\delta(U_e)}$ at a strict node.
+Assign potential zero to the extra stopping outcome at a
+strict node. Summing the one-step losses over the finite
+tree gives
+\[
+ \mathbb E[\Psi\text{ at terminal}]
+ +(1-\rho)\,\mathbb E\sum_{\text{strict visits}}\Psi
+ \le \sqrt{\delta(U)}.
+\]
+Indeed every weighted potential of a continuing location
+appears once as an arrival and once as a departure.
+
+The negative-credit charge $g(b)=b_-+b_-^2$ satisfies
+$g(b)\le C e^{-\ell b/2}$, where $b_-=\max(-b,0)$.
+Thus the accumulated expected strict charge and the terminal
+negative first and second moments are $O(\sqrt{\delta(U)})$.
+Stopping mass contributes no negative credit. Neutral steps
+have zero drift. The conditional drift at a strict node is
+$\sum_e zq_e\Delta_e+\epsilon b_-\le b_-$.
+The expected terminal credit is therefore at most the sum
+of the expected strict negative-credit charges. Adding
+the expected terminal negative credit yields a bound
+$O(\sqrt{\delta(U)})$ on the terminal positive first moment,
+uniformly in $d,R$.
+
+To bound survival at the fixed neutral clock, let $J_0$ count
+neutral transitions actually taken before stopping with the
+upper barrier. A neutral transition adds variance
+$\sigma^2=\theta(1-\theta)>0$ to the conditional second
+moment. At a strict node with $b\ge0$ the second moment can
+lose at most $2J b$ where $J$ bounds the absolute strict
+increments. Charge this to a constant times $\epsilon b_+$,
+since $\epsilon\ge5/32$. Its total expectation is bounded
+by the expected terminal positive credit from stopping
+mass. At negative $b$ the loss is at most $b_-^2$.
+Terminal positive credit is at most $R+1$ for a walk
+started at zero, since neutral increments are at most one and
+strict ones nonpositive. Summing the conditional inequalities
+gives
+\[
+ \sigma^2 \mathbb E J_0
+ \le \mathbb E[b_{\rm end}^2]+O(\sqrt{\delta(U)})
+ =O((R+1)\sqrt{\delta(U)}),
+\]
+using $b_{{\rm end},+}^2\le(R+1)b_{{\rm end},+}$ and the
+bound on the terminal negative second moment.
+The upper-hit probability is $O(\sqrt{\delta(U)}/R)$
+by the positive first moment. A walk that reaches its $d$th
+neutral transition either hit $R$ along the way or spent
+all $d$ steps before stopping. With $R=\sqrt d$ we obtain
+\begin{equation}\label{eq:marked}
+ \mathbb E[b_+;\ \text{reach clock }d]=O(\sqrt{\delta(U)}),
+ \qquad
+ \Pr(\text{reach clock }d)=O(\sqrt{\delta(U)/d}).
+\end{equation}
+For the first estimate use an upper barrier higher than
+any credit in the finite tree.
+
+\begin{lemma}[Midpoint bound]\label{lem:midpoint}
+For $d\ge B\ge2$ and $0\le A\le\sqrt{\lfloor B/2\rfloor}$,
+the marked mass of actual paths with $d$ neutral steps and
+fixed strict counts $\boldsymbol j$ which stay above $-A$
+and end in $[-A+i,-A+i+1)$ is at most
+\[
+ C\sqrt{\delta(U)}(1+|\boldsymbol j|+i)^4 B^{-3/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Cut each path immediately after its $d_1=\lfloor d/2\rfloor$
+neutral transition and keep its actual subtree and credit $b$.
+For any fixed remaining strict count vector
+$\boldsymbol j'$ componentwise at most $\boldsymbol j$, erase
+the strict edges of the suffix. Their increments were
+nonpositive, so every prefix of the remaining word obeys
+the barrier from starting credit $b$. Its final credit has
+moved upward by the fixed amount $-\Delta(\boldsymbol j')$.
+For a fixed neutral word the total strict weight of the
+compatible suffixes is at most one relative to the word's
+Bernoulli weight. Indeed, between neutral transitions the
+strict walk has total probability at most one, and the first
+next neutral transition is chosen with the specified
+Bernoulli probability. After the final neutral step, the
+fixed remaining strict counts specify the total path
+length $d-d_1+|\boldsymbol j'|$. Prefixes ending at that
+length form a disjoint frontier. To see the bound, stop
+the walk if it chooses a wrong neutral letter, takes an
+extra neutral step, or runs out of tree. At each prescribed
+neutral step, factor out that letter's probability, which
+is constant across the surviving positions. Between these
+steps total mass can only decrease. After the final
+neutral step the disjoint frontier keeps at most the
+remaining mass. This permits several paths with the same
+neutral word without counting their full weights twice.
+
+Apply \eqref{eq:scalar-local} at width one, starting at $b+A$.
+Each actual suffix class is bounded by
+\[
+ \frac{C(b_++A+1)(1+i+J|\boldsymbol j|)}{(d-d_1)^{3/2}} .
+\]
+We may sum over at most $(1+|\boldsymbol j|)^3$ remaining
+count vectors. Average over the actual midpoint prefix
+distribution, dropping its lower barrier only for this upper
+bound. Equation \eqref{eq:marked} shows that the average of
+$b_++A+1$ on this frontier is $O(\sqrt{\delta(U)})$,
+since $A+1\le2\sqrt{d_1}$. The claimed estimate follows.
+\end{proof}

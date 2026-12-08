@@ -1,0 +1,10 @@
+{
+  "name": "wavl-exact-reachability",
+  "version": "0.1.0",
+  "repository": "https://github.com/qrcold/wavl-exact-reachability",
+  "release_baseline": "0.1.0-rc2",
+  "release_baseline_sha256": "e7aa3c44a702931e0b770487f891c59d47d73053a8d6706cb7c4bd4496677c3f",
+  "software_license": "Apache-2.0",
+  "publication_date": "2026-12-08",
+  "software_version_doi": "10.5281/zenodo.24968579"
+}

@@ -1,0 +1,153 @@
+WAVLTree.WAVL (t : WAVLTree.Tree) : Prop
+WAVLTree.AVL (t : WAVLTree.Tree) : Prop
+WAVLTree.ValidNoRotationRun : WAVLTree.Tree → List Operation → WAVLTree.Tree → List Event → Prop
+WAVLTree.Reachable (target : WAVLTree.Tree) : Prop
+WAVLTree.Full.Run : WAVLTree.Tree → List Operation → WAVLTree.Tree → Prop
+WAVLTree.avl_reachable {target : WAVLTree.Tree} (ht : AVL target) :
+  ∃ inserted ev,
+    DepthOrderedKeys target (height target) inserted ∧
+      ValidNoRotationRun WAVLTree.Tree.nil (List.map Operation.insert inserted) target ev ∧
+        ∀ (key : ℚ), key ∈ inserted ↔ key ∈ keys target
+WAVLTree.avl_reachable_exact_counts {target : WAVLTree.Tree} (hT : AVL target) :
+  ∃ inserted ev,
+    DepthOrderedKeys target (height target) inserted ∧
+      ValidNoRotationRun WAVLTree.Tree.nil (List.map Operation.insert inserted) target ev ∧
+        (∀ (key : ℚ), key ∈ inserted ↔ key ∈ keys target) ∧
+          inserted.length = size target ∧
+            insertCount (List.map Operation.insert inserted) = size target ∧
+              deleteCount (List.map Operation.insert inserted) = 0
+WAVLTree.rank_shift_specs (t : WAVLTree.Tree) (hT : AVL t) : DownSpec t ∧ UpSpec t
+WAVLTree.deepest22_predecessor {t q : WAVLTree.Tree} {path : List Side} (ht : WAVL t) (hq : Deepest22 t q path) :
+  ∃ tminus ops ev,
+    WAVL tminus ∧
+      count22 tminus + 1 = count22 t ∧
+        ValidNoRotationRun tminus ops t ev ∧ StableValidRun (level t) tminus ops t ev ∧ OpsFrom tminus ops
+WAVLTree.wavl_reachable {target : WAVLTree.Tree} (hT : WAVL target) : Reachable target
+WAVLTree.Extension.avl_extension_run {target current : WAVLTree.Tree} (targetValid : AVL target)
+  (pruned : Extension.RankPruned target current) (currentValid : WAVL current) :
+  ∃ inserted events, Extension.InsertionRun current inserted target events
+WAVLTree.Pruning.linear_down_program {t : WAVLTree.Tree} (valid : AVL t) :
+  ∃ cost, Flexible.DownProgram t cost ∧ cost ≤ 2 * size t
+WAVLTree.Raising.raise_restore_program {t : WAVLTree.Tree} (valid : AVL t) {lo hi : Option ℚ}
+  (ordered : Ordered lo hi t) (interval : ValidInterval lo hi) :
+  ∃ cost, Raising.RootDropProgram (Raising.raiseTree lo hi t) t cost ∧ cost ≤ 3 * size (Raising.raiseTree lo hi t)
+WAVLTree.Fibonacci.fibonacci_construction_power {target : WAVLTree.Tree} (valid : WAVL target) :
+  ∃ ops ev,
+    ValidNoRotationRun WAVLTree.Tree.nil ops target ev ∧
+      ↑ops.length ≤ 8 * weightedRankConstant ^ 2 * (↑(size target) + 1) ^ completionPowerExponent
+WAVLTree.weightedRankVolume_power_bound {t : WAVLTree.Tree} (valid : RankWAVL t) :
+  weightedRankVolume t ≤ weightedRankConstant ^ 2 * (↑(size t) + 1) ^ completionPowerExponent
+WAVLTree.Full.Insert.capacity_growth {before after : WAVLTree.Tree} {key : ℚ} (run : Full.Insert before key after) :
+  RankWAVL before → avlCompletionPotential after ≤ avlCompletionPotential before + 1
+WAVLTree.Full.Delete.capacity_le {before after : WAVLTree.Tree} {key : ℚ} (run : Full.Delete before key after) :
+  RankWAVL before → avlCompletionPotential after ≤ avlCompletionPotential before
+WAVLTree.Full.Run.length_add_size_lower {target : WAVLTree.Tree} {ops : List Operation}
+  (run : Full.Run WAVLTree.Tree.nil ops target) : 2 * avlCompletionPotential target ≤ ops.length + size target
+WAVLTree.rankedSlots_interpolate (h slots : ℕ) (hpos : 0 < h) (hlo : 2 ^ (h / 2 + 1) ≤ slots) (hhi : slots ≤ 2 ^ h) :
+  RankedSlots h slots
+WAVLTree.Full.exact_size_fibonacci_lower (n : ℕ) (large : 64 ≤ n) :
+  ∃ t,
+    WAVL t ∧
+      size t = n ∧
+        level t = 2 * (n + 1).log2 - 2 ∧
+          ∀ (ops : List Operation),
+            Full.Run WAVLTree.Tree.nil ops t → 2 * fibRank (2 * (n + 1).log2 - 2) ≤ ops.length + n + 2
+WAVLTree.worstShortestDistance_golden_theta : (fun n => ↑(worstShortestDistance n)) =Θ[Filter.atTop] goldenDistanceScale
+WAVLTree.Full.full_worst_distance_theta : (fun n => ↑(Full.worstDistance n)) =Θ[Filter.atTop] goldenDistanceScale
+WAVLTree.Full.full_exact_size_optimal_complexity :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∃ N,
+          ∀ (n : ℕ),
+            N ≤ n →
+              (∀ (t : WAVLTree.Tree),
+                  WAVL t →
+                    size t = n → ∃ ops, Full.Run WAVLTree.Tree.nil ops t ∧ ↑ops.length ≤ C * goldenDistanceScale n) ∧
+                ∃ t,
+                  WAVL t ∧
+                    size t = n ∧
+                      ∀ (ops : List Operation),
+                        Full.Run WAVLTree.Tree.nil ops t → c * goldenDistanceScale n ≤ ↑ops.length
+WAVLTree.Full.embed_run {before : WAVLTree.Tree} {ops : List Operation} {after : WAVLTree.Tree} {ev : List Event}
+  (old : ValidNoRotationRun before ops after ev) : Full.Run before ops after
+WAVLTree.Full.Step.exists (t : WAVLTree.Tree) (op : Operation) (valid : WAVL t) : ∃ after, Full.Step t op after
+WAVLTree.RunStates : WAVLTree.Tree → List Operation → WAVLTree.Tree → List Event → List WAVLTree.Tree → Prop
+WAVLTree.wavl_reachable_peak_quadratic_via_nil_accounting {target : WAVLTree.Tree} (hT : WAVL target) :
+  ∃ ops ev states,
+    RunStates WAVLTree.Tree.nil ops target ev states ∧
+      ValidNoRotationRun WAVLTree.Tree.nil ops target ev ∧
+        peakSize WAVLTree.Tree.nil states ≤ 3 * size target * size target
+WAVLTree.OriginalSpaceWitness.weight {target base : WAVLTree.Tree} {ops : List Operation} {ev : List Event}
+  {costs : List ℕ} {states : List WAVLTree.Tree} (hw : OriginalSpaceWitness target ops ev base costs states) :
+  peakSize WAVLTree.Tree.nil states + 1 = baseWeight target
+WAVLTree.baseWeight_nil_sum (t : WAVLTree.Tree) :
+  baseWeight t = (List.map (fun k => 2 ^ k) (originalLeftCoverDepths t)).sum
+WAVLTree.baseWeight_tradeoff {t : WAVLTree.Tree} (ht : RankWAVL t) (j : ℕ) :
+  3 ^ j * baseWeight t ≤ 6 ^ j * (size t + 1) + 2 ^ (level t + j)
+WAVLTree.maxSpace_matching (n : ℕ) (hn : 5184 ≤ n) :
+  ∃ j m, 4 ≤ j ∧ 64 * 3 ^ j ≤ n + 1 ∧ n + 1 ≤ 192 * 3 ^ j ∧ MaxSpace n m ∧ 4 * 6 ^ j ≤ m + 1 ∧ m + 1 ≤ 23328 * 6 ^ j
+WAVLTree.worstOriginalPeak_theta : (fun n => ↑(worstOriginalPeak n)) =Θ[Filter.atTop] originalPeakScale
+WAVLTree.LeftLiftConstruction.deletion_labels {target base : WAVLTree.Tree} {ops : List Operation} {ev : List Event}
+  {costs : List ℕ} (hc : LeftLiftConstruction target ops ev base costs) (ht : RankWAVL target) :
+  deleteCount ops = restoreDeletionLabels target ∧ ops.length = size target + 2 * restoreDeletionLabels target
+WAVLTree.wavl_exact_recipe_length {target : WAVLTree.Tree} (ht : WAVL target) :
+  ∃ ops ev base costs states,
+    LeftLiftConstruction target ops ev base costs ∧
+      OriginalSpaceWitness target ops ev base costs states ∧ ops.length = recipeLength target
+WAVLTree.recipeLength_original_remainder {t : WAVLTree.Tree} (ht : RankWAVL t) :
+  recipeLength t = size t + 2 * originalRestoreLabels t + 2 * nilRestoreLabels t ∧
+    recipeLength t ≤ size t ^ 2 + 2 * size t + 2 * originalRestoreLabels t
+WAVLTree.nilRestoreLabels_quadratic {t : WAVLTree.Tree} (ht : RankWAVL t) :
+  2 * nilRestoreLabels t ≤ size t * (size t + 1)
+WAVLTree.strictReplayEndpointMass_joint_local {t : WAVLTree.Tree} (ht : RankWAVL t) (a d : ℕ) (ap : 0 < a) (dp : 0 < d)
+  (C : StrictReplayCounts) (A y : ℝ) (W : ℕ) (Ap : 0 ≤ A) (small : A ≤ √↑a) (ending : 0 ≤ y + A) :
+  strictReplayEndpointMass t (a + d) C 0 A y W * (↑d * √↑d) ≤
+    strictReplayEndpointBudget C A y W * markedReplayRelativeBudget * √(rankSlotDensity t)
+WAVLTree.replayBandKernel_sum (C : StrictReplayCounts) (A : ℝ) (j B N : ℕ) (H : ℤ) :
+  ∑ i ∈ Finset.range (N + 1), replayBandKernel C A j H (B + i) ≤ 2
+WAVLTree.originalHighBarrierFold_budget {t : WAVLTree.Tree} (ht : RankWAVL t) (B m : ℕ) (k : ℤ) (b A : ℝ) :
+  originalHighBarrierFold t B m k b A ≤
+    16 / (↑B.sqrt + 1) * criticalWalkConstant * Real.exp (-(criticalCreditRemainder * (A + b))) * rankSlotDensity t
+WAVLTree.recipeLength_sharp_cutoff {t : WAVLTree.Tree} (ht : RankWAVL t) (B : ℕ) (large : 2 ≤ B)
+  (small : replayBalancingBarrier B ≤ √↑(B / 2)) :
+  ↑(recipeLength t) ≤
+    (2 ^ B + 2) * (↑(size t) + 1) ^ 2 +
+      sharpReplayCoefficient B * criticalDyadicBase * (↑(size t) + 1) ^ criticalPolynomialExponent
+WAVLTree.lateWindowFamily_size_upper (H : ℕ) (large : 1024 ≤ H) :
+  ↑(size (lateWindowFamily H)) + 1 ≤ lateWindowFamilyConstant * √2 ^ H
+WAVLTree.lateWindowEndpointMass_window_lower (e t K : ℕ) (A : ℝ) (Kp : 2 ≤ K) (eLarge : 100 * K ≤ e)
+  (eSquare : 9 * K ^ 2 ≤ e) (tLarge : 100 * K ≤ t) (tSquare : K ^ 2 ≤ t) (tUpper : t ≤ 12 * K ^ 2) (Ap : 0 ≤ A)
+  (AK : A ≤ ↑K) :
+  criticalBinomialLowerConstant 1 * criticalBinomialLowerConstant 16 ≤
+    48 * ↑e * √↑e * lateWindowEndpointMass e t A (criticalTheta * (↑e + ↑t) - ↑(lateWindowRightCount e t A))
+WAVLTree.lateWindow_exact_size_actual_log_lower :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ (n : ℕ),
+          N ≤ n →
+            ∃ t ops ev base costs states,
+              WAVL t ∧
+                size t = n ∧
+                  LeftLiftConstruction t ops ev base costs ∧
+                    OriginalSpaceWitness t ops ev base costs states ∧
+                      c * (↑n + 1) ^ criticalPolynomialExponent ≤
+                        (1 + Real.log (↑n + 1)) ^ lateWindowLogExponent * ↑ops.length
+WAVLTree.worstRecipeLength_sharp_theta : (fun n => ↑(worstRecipeLength n)) =Θ[Filter.atTop] sharpRecipeScale
+WAVLTree.wavl_exact_size_sharp_complexity :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∃ N,
+          ∀ (n : ℕ),
+            N ≤ n →
+              (∀ (target : WAVLTree.Tree) (ops : List Operation) (ev : List Event) (base : WAVLTree.Tree)
+                  (costs : List ℕ),
+                  LeftLiftConstruction target ops ev base costs →
+                    WAVL target → size target = n → ↑ops.length ≤ C * sharpRecipeScale n) ∧
+                ∃ target ops ev base costs states,
+                  WAVL target ∧
+                    size target = n ∧
+                      LeftLiftConstruction target ops ev base costs ∧
+                        OriginalSpaceWitness target ops ev base costs states ∧ c * sharpRecipeScale n ≤ ↑ops.length
